@@ -124,7 +124,10 @@ export default function App() {
 
         <AboutServicesSection />
 
-        <GallerySection onSelectGalleryIndex={setGalleryIndex} />
+        <GallerySection
+          onSelectGalleryIndex={setGalleryIndex}
+          onAddToCart={(id) => handleAddToCart(id, 1)}
+        />
 
         <ContactSection />
       </main>

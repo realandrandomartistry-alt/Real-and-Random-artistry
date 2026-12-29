@@ -24,6 +24,8 @@ export interface GalleryItem {
   caption: string;
   image: string;
   alt: string;
+  tintColor: string;
+  accentGlow: string;
 }
 
 export interface CartItem {
@@ -134,30 +136,38 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: 'Autumn Card · 17.5 × 25cm',
     image: PRODUCT_MAP['autumn-card'].image,
     alt: 'The Quiet Days of Autumn card',
+    tintColor: '#EFE6DA',
+    accentGlow: 'rgba(194, 125, 56, 0.24)',
   },
   {
     id: 'gal-wildflower',
     productId: 'wildflower-bookmark',
     title: 'Wildflower Bookmark',
-    caption: 'Wildflower Bookmark',
+    caption: 'Wildflower Bookmark · 5 × 15cm',
     image: PRODUCT_MAP['wildflower-bookmark'].image,
     alt: 'Wildflower watercolor bookmark',
+    tintColor: '#E4ECE6',
+    accentGlow: 'rgba(74, 122, 95, 0.22)',
   },
   {
     id: 'gal-misty',
     productId: 'misty-hills',
     title: 'Misty Hills Study',
-    caption: 'Misty Hills Study',
+    caption: 'Misty Hills Study · 21 × 29.7cm',
     image: PRODUCT_MAP['misty-hills'].image,
     alt: 'Misty Hills gouache painting',
+    tintColor: '#DFE7EA',
+    accentGlow: 'rgba(16, 61, 70, 0.22)',
   },
   {
     id: 'gal-botanical',
     productId: 'botanical-card',
     title: 'Botanical Fold Card',
-    caption: 'Botanical Fold Card',
+    caption: 'Botanical Fold Card · 15 × 20cm',
     image: PRODUCT_MAP['botanical-card'].image,
     alt: 'Botanical Fold Card',
+    tintColor: '#EFE4DE',
+    accentGlow: 'rgba(160, 92, 68, 0.22)',
   },
 ];
 

@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Palette } from 'lucide-react';
 
 interface StudioImageProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
@@ -12,13 +13,44 @@ interface StudioImageProps {
 
 export function StudioImage({
   src,
+  fallbackSrc,
   alt,
   className = '',
   fallbackLabel,
   isBanner = false,
   loading = 'eager',
 }: StudioImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [currentSrc, setCurrentSrc] = useState(src);
+  const [triedFallback, setTriedFallback] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+    setTriedFallback(false);
+    setHasError(false);
+  }, [src]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      if (fallbackSrc && !triedFallback) {
+        setTriedFallback(true);
+        setCurrentSrc(fallbackSrc);
+      } else {
+        setHasError(true);
+      }
+    }
+  }, [currentSrc, fallbackSrc, triedFallback]);
+
+  const handleError = () => {
+    if (fallbackSrc && !triedFallback) {
+      setTriedFallback(true);
+      setCurrentSrc(fallbackSrc);
+      return;
+    }
+    setHasError(true);
+  };
 
   if (hasError) {
     if (isBanner) {
@@ -54,11 +86,13 @@ export function StudioImage({
 
   return (
     <img
-      src={src}
+      ref={imgRef}
+      src={currentSrc}
       alt={alt}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      onError={handleError}
       className={className}
     />
   );
