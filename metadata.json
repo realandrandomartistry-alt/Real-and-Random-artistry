@@ -1,0 +1,6 @@
+{
+  "name": "Real and Random",
+  "description": "Handmade greeting cards, bookmarks, and original paintings crafted by hand in Jabalpur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

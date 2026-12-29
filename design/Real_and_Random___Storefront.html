@@ -1,0 +1,702 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real and Random — Handmade Greeting Cards, Bookmarks &amp; Paintings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d39335dacb779b36===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C27D38',
+        'whatsapp': '#1D7A47',
+        'on-whatsapp': '#FFFFFF',
+        'light-primary': '#103D46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2B545E',
+        'light-on-primary-container': '#9DC7D2',
+        'light-secondary': '#526165',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E2E7',
+        'light-on-secondary-container': '#56656A',
+        'light-tertiary': '#503114',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6A4728',
+        'light-on-tertiary-container': '#E8B790',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F7F5',
+        'light-on-background': '#1A1C1D',
+        'light-surface': '#F6F7F5',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F2EF',
+        'light-surface-container': '#EAECE8',
+        'light-surface-container-high': '#E2E5E0',
+        'light-surface-container-highest': '#D9DDD7',
+        'light-on-surface': '#1A1C1D',
+        'light-surface-variant': '#DDE4E6',
+        'light-on-surface-variant': '#41484A',
+        'light-outline': '#71787B',
+        'light-outline-variant': '#C0C8CA',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F1F1F1',
+        'light-inverse-primary': '#A4CDD9',
+        'dark-primary': '#A4CDD9',
+        'dark-on-primary': '#05363F',
+        'dark-primary-container': '#2B545E',
+        'dark-on-primary-container': '#9DC7D2',
+        'dark-secondary': '#B9C9CE',
+        'dark-on-secondary': '#243337',
+        'dark-secondary-container': '#3A494D',
+        'dark-on-secondary-container': '#A8B8BD',
+        'dark-tertiary': '#EEBD95',
+        'dark-on-tertiary': '#47290D',
+        'dark-tertiary-container': '#6A4728',
+        'dark-on-tertiary-container': '#E8B790',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E3',
+        'dark-surface': '#121414',
+        'dark-surface-dim': '#121414',
+        'dark-surface-bright': '#38393A',
+        'dark-surface-container-lowest': '#0C0F0F',
+        'dark-surface-container-low': '#1A1C1D',
+        'dark-surface-container': '#1E2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E2E2E3',
+        'dark-surface-variant': '#41484A',
+        'dark-on-surface-variant': '#C0C8CA',
+        'dark-outline': '#8B9294',
+        'dark-outline-variant': '#41484A',
+        'dark-inverse-surface': '#E2E2E3',
+        'dark-inverse-on-surface': '#2F3131',
+        'dark-inverse-primary': '#3C646F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Minimal Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Real and Random</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="#products" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Products</a>
+          <a href="#gallery" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Gallery</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20would%20like%20to%20enquire%20about%20a%20handmade%20piece." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">WhatsApp</span>
+          </a>
+
+          <button id="open-cart-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Open shopping cart" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span id="cart-count-badge" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary text-light-on-primary tabular-nums" data-design-text-token="mono-sm">1</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Top Hero Banner + Asymmetric Gallery-Wall Feature -->
+      <section id="home" class="border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl">
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp4z2myjdlM-OYasMcBO_Z6oQOB299-Y3heU75BZjT0gFi_wJbjmuTNSIbeMjCTbkhPOxg-bJKhoumhRGbvGhjjksXKZFMYOZJrp9La0iXggm43jaMTiEq5A3amGTp8AdNl4bmeLD_XzVXRBlRqGwgFmYSn0OhnJx_R1xtWzMt3NTYofJw9dteN1QOibvoPzPZTTQt2PquxksEFcjLs1BhMzyIqQQ6tU44A_dTEXYqUAHyWil1dKJJfymLsUKm" alt="Real and Random — a little art, a little wonder." class="w-full h-auto max-h-80 object-contain mx-auto rounded-sm" data-stitch-original-src="ae3244b3d61b3172===../../images/logo_real_and_random.jpg">
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Home-Based Studio · Jabalpur 482003</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Thoughtfully crafted cards, bookmarks &amp; paintings.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              We are a home-based creative business specializing in handmade greeting cards, bookmarks, and paintings. Each piece is painted and assembled by hand to bring a personal touch to every occasion.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Browse Collection</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20would%20like%20to%20order%20a%20custom%20handmade%20piece." target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-whatsapp" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Enquire on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Featured Piece: Autumn Card -->
+          <div class="lg:col-span-5">
+            <article data-component-id="card-featured" data-component-type="card" data-component-variant="action" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="aspect-[3/4] w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDegUrrde0Erc0p333QEyBIUIzLk934E_drufD8E7Zq7naaLIigoMTqWVwZpbSF2FmOuuVZHYCclgUZq2CoEpVbapzUNGYDkM4x4S7DLbvHgpQRQ_G0fb9-ONwe8IbvS740hZUbbSXDN6oG92w7c57dXhG-vF8B9haIaPdbUxZBXEnuJN24ffcfbm7LbrdCTnCTLrWm5WRiywKyD5ryk6qviwy39O5cbRg5irpm-sqvd69rq3Y" alt="Autumn Card — handmade painted greeting card titled The Quiet Days of Autumn" class="w-full h-full object-cover" data-stitch-original-src="da7da49a99159eac===../../images/autumn_card.jpg">
+              </div>
+
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Featured Greeting Card</span>
+                  <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Autumn Card</h2>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17.5cm × 25cm</p>
+                </div>
+                <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹700</span>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Designed to evoke the autumn aesthetic and remind you of the beauty of the autumn season.
+              </p>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+                <button type="button" onclick="addToCart(&#39;autumn-card&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Add to Cart</span>
+                </button>
+                <a href="https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20would%20like%20to%20order%20the%20Autumn%20Card%20(17.5cm%20x%2025cm%2C%20%E2%82%B9700)." target="_blank" rel="noopener noreferrer" aria-label="Enquire about Autumn Card on WhatsApp" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-whatsapp hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section with Filterable Tabs -->
+      <section id="products" class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">Handmade Catalog</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Original Works for Sale
+              </h2>
+            </div>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Filter products by category" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+                <button role="tab" type="button" data-filter="all" aria-selected="true" class="filter-tab pb-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">All Works</span>
+                </button>
+                <button role="tab" type="button" data-filter="cards" aria-selected="false" class="filter-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Greeting Cards</span>
+                </button>
+                <button role="tab" type="button" data-filter="bookmarks" aria-selected="false" class="filter-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Bookmarks</span>
+                </button>
+                <button role="tab" type="button" data-filter="paintings" aria-selected="false" class="filter-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Paintings</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Product 1: Autumn Card (Real client product) -->
+            <article data-category="cards" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDegUrrde0Erc0p333QEyBIUIzLk934E_drufD8E7Zq7naaLIigoMTqWVwZpbSF2FmOuuVZHYCclgUZq2CoEpVbapzUNGYDkM4x4S7DLbvHgpQRQ_G0fb9-ONwe8IbvS740hZUbbSXDN6oG92w7c57dXhG-vF8B9haIaPdbUxZBXEnuJN24ffcfbm7LbrdCTnCTLrWm5WRiywKyD5ryk6qviwy39O5cbRg5irpm-sqvd69rq3Y" alt="Autumn Card" class="w-full h-full object-cover" data-stitch-original-src="da7da49a99159eac===../../images/autumn_card.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Greeting cards</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Autumn Card</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17.5cm × 25cm</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹700</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Evokes the quiet warmth and colours of the autumn season.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+                <button type="button" onclick="addToCart(&#39;autumn-card&#39;)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 2: Botanical Fold Card -->
+            <article data-category="cards" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbINt2GQBt75mD-B1FVEUG10K9zhQpOycivvDJeQsXsJuYWfcntkiNrwsKnJ0qkuqwp1UbkGLzfvJzf6CPntd8UJufpq92d2ZK6SfcGNbqB2H4cqvZ80835Fr3xMkObU-bA1TqVangQ-VCkmSG9sZNkiK1P4dpW_wcoAME0Rf55fp2m10SjD92e2RjRJ3zAZ_D55e2hUVIpSlpJGyEVkuDg9zrOxX8H5kB02suGkFepX8vV6XR-kEbmQpxKJPkyQ" alt="Botanical Fold Greeting Card" class="w-full h-full object-cover" data-stitch-original-src="c13152eb9ad26ab6===../../images/floral_greeting_card.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Greeting cards</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Botanical Fold Card</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15cm × 20cm</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹550</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Hand-painted terracotta and slate floral fold on textured cotton paper.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+                <button type="button" onclick="addToCart(&#39;botanical-card&#39;)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 3: Wildflower Bookmark -->
+            <article data-category="bookmarks" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpC09l6xHpKI95RSgB1gPqWtJCTMD6Yqtp-hUXqm_RHGiSbRDPP4shjR3rAOm4zbqlnjH6gzyfyPmhdk2JIUyFOUYOUwlfFn_XJhs1nmPRlY6a4QRGZrsTXkd3IDkHi8FwCcw0T1SNXpMzeZxNvDgcQj8JiG5X2rlwoqxjS9-s3ZF_UwpSAXwT8AxgQ8IvpqMmHu0bWzkLUduCDUcxDHq8NMdrqmj-N_nCT2gRCg61rcxiz_ASmcQmNugpy0A" alt="Wildflower Pressed Bookmark" class="w-full h-full object-cover" data-stitch-original-src="d75ae60291d13804===../../images/botanical_bookmark.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bookmarks</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wildflower Bookmark</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5cm × 15cm</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹280</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Heavyweight 300gsm watercolor bookmark painted with delicate sage leaves.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+                <button type="button" onclick="addToCart(&#39;wildflower-bookmark&#39;)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Product 4: Misty Hills Gouache Painting -->
+            <article data-category="paintings" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqN3nE_uyoUdxCT008Md9C9VEJFBS9qsMWgnFLdCBb95LNT6HoqPyzOzS0P4ADQSYAbGyUNpIwD71XKaGEzADWmJkryX0Zvk4uKooy4vSzfvC8gsiimcvJbDzBz2Sk0ijkkwlpb_1V0Qr6G8SPNSesRlJf1GqKCbCCA25HdLI_FGCd2VpuoeJUf3sVr7D4JdhWMz-ECPM4INJYPsoOIyZnLIJ9-pqWX7YChZtvjkdq_UrDOwJLwcHI7EI" alt="Misty Hills Original Painting" class="w-full h-full object-cover" data-stitch-original-src="ff8895feb6985ec4===../../images/meadow_painting.jpg">
+                </div>
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paintings</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Misty Hills Study</h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21cm × 29.7cm</p>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">₹1,850</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Original gouache and watercolor landscape signed on cold-press cotton paper.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+                <button type="button" onclick="addToCart(&#39;misty-hills&#39;)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us & Services -->
+      <section id="about" class="border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">About Us</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              A quiet studio in Jabalpur, crafted by hand.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Real and Random began with a simple love for paper, pigments, and personal keepsakes. From our home studio at H.I.G.-D-19, we create one-of-a-kind greeting cards, bookmarks, and paintings meant to be held, gifted, and treasured.
+            </p>
+          </div>
+
+          <div id="services" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">mail</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Handmade Cards</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Custom-sized greeting cards with personalized notes and seasonal watercolor themes.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">bookmark</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Artisan Bookmarks</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Thick textured paper bookmarks painted with botanicals, quotes, and keepsake tassels.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">palette</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Original Paintings</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Small-batch landscapes and bespoke commissions ready to frame for your space.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Strip -->
+      <section id="gallery" class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">Studio Gallery</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Recent Pieces from the Desk
+              </h2>
+            </div>
+            <a href="https://instagram.com/realandrandom.artistry" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:underline">
+              <span data-design-text-token="label-lg">@realandrandom.artistry on Instagram</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <figure class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDegUrrde0Erc0p333QEyBIUIzLk934E_drufD8E7Zq7naaLIigoMTqWVwZpbSF2FmOuuVZHYCclgUZq2CoEpVbapzUNGYDkM4x4S7DLbvHgpQRQ_G0fb9-ONwe8IbvS740hZUbbSXDN6oG92w7c57dXhG-vF8B9haIaPdbUxZBXEnuJN24ffcfbm7LbrdCTnCTLrWm5WRiywKyD5ryk6qviwy39O5cbRg5irpm-sqvd69rq3Y" alt="The Quiet Days of Autumn card" class="w-full aspect-square object-cover rounded-sm" data-stitch-original-src="da7da49a99159eac===../../images/autumn_card.jpg">
+              <figcaption class="pt-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Autumn Card · 17.5 × 25cm</figcaption>
+            </figure>
+            <figure class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpC09l6xHpKI95RSgB1gPqWtJCTMD6Yqtp-hUXqm_RHGiSbRDPP4shjR3rAOm4zbqlnjH6gzyfyPmhdk2JIUyFOUYOUwlfFn_XJhs1nmPRlY6a4QRGZrsTXkd3IDkHi8FwCcw0T1SNXpMzeZxNvDgcQj8JiG5X2rlwoqxjS9-s3ZF_UwpSAXwT8AxgQ8IvpqMmHu0bWzkLUduCDUcxDHq8NMdrqmj-N_nCT2gRCg61rcxiz_ASmcQmNugpy0A" alt="Wildflower watercolor bookmark" class="w-full aspect-square object-cover rounded-sm" data-stitch-original-src="d75ae60291d13804===../../images/botanical_bookmark.jpg">
+              <figcaption class="pt-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Wildflower Bookmark</figcaption>
+            </figure>
+            <figure class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqN3nE_uyoUdxCT008Md9C9VEJFBS9qsMWgnFLdCBb95LNT6HoqPyzOzS0P4ADQSYAbGyUNpIwD71XKaGEzADWmJkryX0Zvk4uKooy4vSzfvC8gsiimcvJbDzBz2Sk0ijkkwlpb_1V0Qr6G8SPNSesRlJf1GqKCbCCA25HdLI_FGCd2VpuoeJUf3sVr7D4JdhWMz-ECPM4INJYPsoOIyZnLIJ9-pqWX7YChZtvjkdq_UrDOwJLwcHI7EI" alt="Misty Hills gouache painting" class="w-full aspect-square object-cover rounded-sm" data-stitch-original-src="ff8895feb6985ec4===../../images/meadow_painting.jpg">
+              <figcaption class="pt-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Misty Hills Study</figcaption>
+            </figure>
+            <figure class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbINt2GQBt75mD-B1FVEUG10K9zhQpOycivvDJeQsXsJuYWfcntkiNrwsKnJ0qkuqwp1UbkGLzfvJzf6CPntd8UJufpq92d2ZK6SfcGNbqB2H4cqvZ80835Fr3xMkObU-bA1TqVangQ-VCkmSG9sZNkiK1P4dpW_wcoAME0Rf55fp2m10SjD92e2RjRJ3zAZ_D55e2hUVIpSlpJGyEVkuDg9zrOxX8H5kB02suGkFepX8vV6XR-kEbmQpxKJPkyQ" alt="Botanical Fold Card" class="w-full aspect-square object-cover rounded-sm" data-stitch-original-src="c13152eb9ad26ab6===../../images/floral_greeting_card.jpg">
+              <figcaption class="pt-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Botanical Fold Card</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Direct WhatsApp Order Band -->
+      <section id="contact">
+        <div class="max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider" data-design-text-token="label-sm">Contact &amp; Orders</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Commission a piece or order directly.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Have a special occasion in mind? Reach out on WhatsApp for custom greeting cards, bulk bookmarks, or original paintings. We are open 24 hours for online enquiries.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20have%20an%20enquiry%20about%20your%20handmade%20products." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Chat on WhatsApp (7999006448)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Studio Address</span>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">H.I.G.-D-19, Jabalpur</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Service Area: 482003</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Phone &amp; WhatsApp</span>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">+91 7999006448</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Open 24 hours</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Email Enquiries</span>
+              <p class="font-body text-body-md text-light-on-surface break-all" data-design-text-token="body-md">realandrandomartistristry@gmail.com</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Instagram</span>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">@realandrandom.artistry</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Real and Random — a little art, a little wonder.
+        </p>
+        <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+          Jabalpur · 482003 · 7999006448
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Shopping Cart & Online Payment Drawer -->
+  <dialog id="cart-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="cart-drawer-title" class="ml-auto mr-0 my-0 h-full max-h-full w-full max-w-md bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant p-gutter-lg flex-col justify-between backdrop:bg-light-on-surface/40">
+    <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+      <h2 id="cart-drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Cart</h2>
+      <button id="close-cart-btn" type="button" aria-label="Close shopping cart" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="cart-items-container" class="py-gutter-md flex-1 overflow-y-auto flex flex-col gap-gutter-md">
+      <!-- Populated by inline script -->
+    </div>
+
+    <footer class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Subtotal</span>
+        <span id="cart-subtotal" class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹700</span>
+      </div>
+
+      <!-- Online Payment Options -->
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Online Payment Method</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" onclick="selectPayment(this)" class="pay-method px-2 py-1.5 rounded border border-light-primary bg-light-surface-container-lowest font-label text-label-sm text-light-primary">UPI</button>
+          <button type="button" onclick="selectPayment(this)" class="pay-method px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant">Card</button>
+          <button type="button" onclick="selectPayment(this)" class="pay-method px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant">NetBanking</button>
+        </div>
+      </div>
+
+      <div id="payment-confirmation" hidden class="rounded border border-whatsapp bg-light-surface-container-low p-gutter-sm font-body text-body-md text-whatsapp">
+        Order confirmed! We have sent your receipt to Real and Random.
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="pay-online-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Pay Online</span>
+        </button>
+
+        <a id="whatsapp-checkout-link" href="https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20would%20like%20to%20order%20Autumn%20Card%20(%E2%82%B9700)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Order via WhatsApp</span>
+        </a>
+      </div>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="da7da49a99159eac===../../images/autumn_card.jpg|||c13152eb9ad26ab6===../../images/floral_greeting_card.jpg|||d75ae60291d13804===../../images/botanical_bookmark.jpg|||ff8895feb6985ec4===../../images/meadow_painting.jpg">
+    const CATALOG = {
+      'autumn-card': { id: 'autumn-card', name: 'Autumn Card', price: 700, size: '17.5cm × 25cm', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDegUrrde0Erc0p333QEyBIUIzLk934E_drufD8E7Zq7naaLIigoMTqWVwZpbSF2FmOuuVZHYCclgUZq2CoEpVbapzUNGYDkM4x4S7DLbvHgpQRQ_G0fb9-ONwe8IbvS740hZUbbSXDN6oG92w7c57dXhG-vF8B9haIaPdbUxZBXEnuJN24ffcfbm7LbrdCTnCTLrWm5WRiywKyD5ryk6qviwy39O5cbRg5irpm-sqvd69rq3Y' },
+      'botanical-card': { id: 'botanical-card', name: 'Botanical Fold Card', price: 550, size: '15cm × 20cm', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDbINt2GQBt75mD-B1FVEUG10K9zhQpOycivvDJeQsXsJuYWfcntkiNrwsKnJ0qkuqwp1UbkGLzfvJzf6CPntd8UJufpq92d2ZK6SfcGNbqB2H4cqvZ80835Fr3xMkObU-bA1TqVangQ-VCkmSG9sZNkiK1P4dpW_wcoAME0Rf55fp2m10SjD92e2RjRJ3zAZ_D55e2hUVIpSlpJGyEVkuDg9zrOxX8H5kB02suGkFepX8vV6XR-kEbmQpxKJPkyQ' },
+      'wildflower-bookmark': { id: 'wildflower-bookmark', name: 'Wildflower Bookmark', price: 280, size: '5cm × 15cm', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDpC09l6xHpKI95RSgB1gPqWtJCTMD6Yqtp-hUXqm_RHGiSbRDPP4shjR3rAOm4zbqlnjH6gzyfyPmhdk2JIUyFOUYOUwlfFn_XJhs1nmPRlY6a4QRGZrsTXkd3IDkHi8FwCcw0T1SNXpMzeZxNvDgcQj8JiG5X2rlwoqxjS9-s3ZF_UwpSAXwT8AxgQ8IvpqMmHu0bWzkLUduCDUcxDHq8NMdrqmj-N_nCT2gRCg61rcxiz_ASmcQmNugpy0A' },
+      'misty-hills': { id: 'misty-hills', name: 'Misty Hills Study', price: 1850, size: '21cm × 29.7cm', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAqN3nE_uyoUdxCT008Md9C9VEJFBS9qsMWgnFLdCBb95LNT6HoqPyzOzS0P4ADQSYAbGyUNpIwD71XKaGEzADWmJkryX0Zvk4uKooy4vSzfvC8gsiimcvJbDzBz2Sk0ijkkwlpb_1V0Qr6G8SPNSesRlJf1GqKCbCCA25HdLI_FGCd2VpuoeJUf3sVr7D4JdhWMz-ECPM4INJYPsoOIyZnLIJ9-pqWX7YChZtvjkdq_UrDOwJLwcHI7EI' }
+    };
+
+    const cart = [{ ...CATALOG['autumn-card'], qty: 1 }];
+    const drawer = document.getElementById('cart-drawer');
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const closeCartBtn = document.getElementById('close-cart-btn');
+    const itemsContainer = document.getElementById('cart-items-container');
+    const subtotalEl = document.getElementById('cart-subtotal');
+    const badgeEl = document.getElementById('cart-count-badge');
+    const whatsappLink = document.getElementById('whatsapp-checkout-link');
+    const payOnlineBtn = document.getElementById('pay-online-btn');
+    const paymentConfirm = document.getElementById('payment-confirmation');
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      badgeEl.textContent = String(totalQty);
+      subtotalEl.textContent = '₹' + totalPrice.toLocaleString('en-IN');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">Your cart is empty. Add a handmade piece to get started.</p>';
+        whatsappLink.href = 'https://wa.me/917999006448?text=Hi%20Real%20and%20Random%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.';
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-gutter-md rounded border border-light-outline-variant p-gutter-sm">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover rounded-sm border border-light-outline-variant" />
+          <div class="flex-1 min-w-0">
+            <h3 class="font-title text-title-md text-light-on-surface truncate">${item.name}</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.size} · ₹${item.price}</p>
+            <div class="flex items-center gap-gutter-sm pt-1">
+              <button type="button" onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded border border-light-outline-variant font-mono text-mono-sm">-</button>
+              <span class="font-mono text-mono-sm tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded border border-light-outline-variant font-mono text-mono-sm">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const summary = cart.map(i => `${i.qty}x ${i.name} (₹${i.price * i.qty})`).join(', ');
+      whatsappLink.href = 'https://wa.me/917999006448?text=' + encodeURIComponent(`Hi Real and Random, I would like to order: ${summary}. Total: ₹${totalPrice}`);
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else if (CATALOG[id]) cart.push({ ...CATALOG[id], qty: 1 });
+      paymentConfirm.hidden = true;
+      renderCart();
+      if (!drawer.open) {
+        drawer.style.display = 'flex';
+        drawer.showModal();
+      }
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function selectPayment(btn) {
+      document.querySelectorAll('.pay-method').forEach(el => {
+        el.classList.remove('border-light-primary', 'text-light-primary');
+        el.classList.add('border-light-outline-variant', 'text-light-on-surface-variant');
+      });
+      btn.classList.remove('border-light-outline-variant', 'text-light-on-surface-variant');
+      btn.classList.add('border-light-primary', 'text-light-primary');
+    }
+
+    openCartBtn.addEventListener('click', () => {
+      drawer.style.display = 'flex';
+      drawer.showModal();
+    });
+
+    closeCartBtn.addEventListener('click', () => {
+      drawer.close();
+      drawer.style.display = '';
+    });
+
+    payOnlineBtn.addEventListener('click', () => {
+      if (cart.length > 0) paymentConfirm.hidden = false;
+    });
+
+    // Category filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('border-light-primary', 'text-light-primary');
+          t.classList.add('border-transparent', 'text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+        tab.classList.add('border-light-primary', 'text-light-primary');
+
+        document.querySelectorAll('.product-card').forEach(card => {
+          const cat = card.getAttribute('data-category');
+          card.hidden = !(filter === 'all' || cat === filter);
+        });
+      });
+    });
+
+    renderCart();
+  </script>
+
+
+</body></html>
