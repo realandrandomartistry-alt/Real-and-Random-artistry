@@ -50,12 +50,24 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Brand Wordmark */}
+        {/* Brand Logo & Wordmark */}
         <a
           href="#home"
-          className="font-headline text-xl sm:text-headline-md text-light-primary whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
         >
-          {STUDIO_INFO.name}
+          <img
+            src="/apple-touch-icon.png"
+            alt="Real and Random logo"
+            width={40}
+            height={40}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain shrink-0"
+          />
+          <span className="font-headline text-xl sm:text-headline-md text-light-primary">
+            {STUDIO_INFO.name}
+          </span>
         </a>
 
         {/* Primary Navigation Links */}
