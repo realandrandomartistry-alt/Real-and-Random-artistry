@@ -107,7 +107,8 @@ export function ProductsSection({
                         src={product.image}
                         alt={product.alt}
                         fallbackLabel={product.name}
-                        loading="lazy"
+                        loading="eager"
+                        allowRetryButton={false}
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </button>

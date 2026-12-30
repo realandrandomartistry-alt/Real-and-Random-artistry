@@ -148,12 +148,15 @@ export function CartDrawer({
                 key={product.id}
                 className="flex items-center gap-3.5 rounded border border-light-outline-variant p-2.5 bg-light-surface-container-lowest"
               >
-                <StudioImage
-                  src={product.image}
-                  alt={product.name}
-                  fallbackLabel={product.name}
-                  className="w-16 h-20 object-cover rounded-sm border border-light-outline-variant shrink-0 bg-light-surface-container-low"
-                />
+                <div className="w-16 h-20 shrink-0 rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <StudioImage
+                    src={product.image}
+                    alt={product.name}
+                    fallbackLabel={product.name}
+                    allowRetryButton={false}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-title text-title-md text-light-on-surface truncate">

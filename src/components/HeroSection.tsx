@@ -28,11 +28,11 @@ export function HeroSection({
     <section id="home" className="border-b border-light-outline-variant">
       {/* Studio Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-        <div className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-2 overflow-hidden">
+        <div className="rounded border border-light-outline-variant bg-[#F9F6EE] overflow-hidden aspect-[8/3] w-full">
           <StudioImage
             src={STUDIO_INFO.logoUrl}
             alt="Real and Random — a little art, a little wonder."
-            className="w-full h-auto max-h-80 object-contain mx-auto rounded-sm"
+            className="w-full h-full object-cover block"
             isBanner
           />
         </div>
@@ -92,6 +92,7 @@ export function HeroSection({
                 src={featured.image}
                 alt={featured.alt}
                 fallbackLabel={featured.name}
+                allowRetryButton={false}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </button>
