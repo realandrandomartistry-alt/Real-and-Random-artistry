@@ -127,7 +127,6 @@ export function GalleryLightbox({
               type="button"
               onClick={() => {
                 onAddToCart(product.id);
-                onChangeIndex(null);
               }}
               className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap cursor-pointer"
             >

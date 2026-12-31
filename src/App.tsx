@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutServicesSection } from './components/AboutServicesSection';
 import { CartDrawer } from './components/CartDrawer';
 import { ContactSection } from './components/ContactSection';
@@ -9,9 +9,135 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ProductModal } from './components/ProductModal';
 import { ProductsSection } from './components/ProductsSection';
-import { CartItem, FilterCategory, PRODUCT_MAP } from './data/catalog';
+import { QuickChatModal } from './components/QuickChatModal';
+import {
+  CartItem,
+  FilterCategory,
+  GALLERY_ITEMS,
+  PRODUCT_MAP,
+} from './data/catalog';
+import { QuickChatContext } from './data/quickChat';
 
 const CART_STORAGE_KEY = 'real-and-random-cart-v1';
+const VALID_SECTIONS = new Set([
+  'home',
+  'products',
+  'about',
+  'services',
+  'gallery',
+  'contact',
+]);
+
+interface NavState {
+  __rrNav: true;
+  depth: number;
+  section: string;
+  filter: FilterCategory;
+  cartOpen: boolean;
+  productId: string | null;
+  galleryIndex: number | null;
+  quickChatOpen: boolean;
+}
+
+function isNavState(value: unknown): value is NavState {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    '__rrNav' in value &&
+    (value as { __rrNav?: unknown }).__rrNav === true
+  );
+}
+
+function statesMatch(a: NavState, b: NavState): boolean {
+  return (
+    a.section === b.section &&
+    a.filter === b.filter &&
+    a.cartOpen === b.cartOpen &&
+    a.productId === b.productId &&
+    a.galleryIndex === b.galleryIndex &&
+    a.quickChatOpen === b.quickChatOpen
+  );
+}
+
+function buildUrlForState(state: NavState): string {
+  const base = window.location.pathname + window.location.search;
+  if (state.quickChatOpen) return `${base}#quick-chat`;
+  if (state.cartOpen) return `${base}#cart`;
+  if (state.productId) return `${base}#product-${state.productId}`;
+  if (state.galleryIndex !== null) return `${base}#gallery-${state.galleryIndex + 1}`;
+  if (state.section && state.section !== 'home') return `${base}#${state.section}`;
+  return base;
+}
+
+function parseInitialNavState(): NavState {
+  const existing = window.history.state;
+  if (isNavState(existing)) {
+    return {
+      __rrNav: true,
+      depth: typeof existing.depth === 'number' && existing.depth >= 0 ? existing.depth : 0,
+      section: VALID_SECTIONS.has(existing.section) ? existing.section : 'home',
+      filter: existing.filter ?? 'all',
+      cartOpen: Boolean(existing.cartOpen),
+      productId:
+        existing.productId && PRODUCT_MAP[existing.productId]
+          ? existing.productId
+          : null,
+      galleryIndex:
+        typeof existing.galleryIndex === 'number' &&
+        existing.galleryIndex >= 0 &&
+        existing.galleryIndex < GALLERY_ITEMS.length
+          ? existing.galleryIndex
+          : null,
+      quickChatOpen: Boolean(existing.quickChatOpen),
+    };
+  }
+
+  const rawHash = window.location.hash.replace(/^#/, '');
+  let section = 'home';
+  let cartOpen = false;
+  let productId: string | null = null;
+  let galleryIndex: number | null = null;
+  let quickChatOpen = false;
+
+  if (rawHash === 'quick-chat') {
+    quickChatOpen = true;
+  } else if (rawHash === 'cart') {
+    cartOpen = true;
+  } else if (rawHash.startsWith('product-')) {
+    const id = rawHash.slice('product-'.length);
+    if (PRODUCT_MAP[id]) productId = id;
+  } else if (rawHash.startsWith('gallery-')) {
+    const idx = Number.parseInt(rawHash.slice('gallery-'.length), 10) - 1;
+    if (!Number.isNaN(idx) && idx >= 0 && idx < GALLERY_ITEMS.length) {
+      galleryIndex = idx;
+      section = 'gallery';
+    }
+  } else if (VALID_SECTIONS.has(rawHash)) {
+    section = rawHash;
+  }
+
+  return {
+    __rrNav: true,
+    depth: 0,
+    section,
+    filter: 'all',
+    cartOpen,
+    productId,
+    galleryIndex,
+    quickChatOpen,
+  };
+}
+
+function scrollToSectionId(sectionId: string): void {
+  if (sectionId === 'home') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
 function loadInitialCart(): CartItem[] {
   try {
@@ -36,14 +162,186 @@ function loadInitialCart(): CartItem[] {
 }
 
 export default function App() {
+  const initialNavRef = useRef<NavState | null>(null);
+  if (initialNavRef.current === null) {
+    initialNavRef.current = parseInitialNavState();
+  }
+
   const [cart, setCart] = useState<CartItem[]>(loadInitialCart);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(
-    null
+  const [isCartOpen, setIsCartOpen] = useState<boolean>(
+    initialNavRef.current.cartOpen
   );
-  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>(
+    initialNavRef.current.filter
+  );
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(
+    initialNavRef.current.productId
+  );
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(
+    initialNavRef.current.galleryIndex
+  );
+  const [isQuickChatOpen, setIsQuickChatOpen] = useState<boolean>(
+    initialNavRef.current.quickChatOpen
+  );
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  // Always holds the latest committed history state to prevent stale closures & duplicate entries
+  const navRef = useRef<NavState>(initialNavRef.current);
+  const addedTimerRef = useRef<number | null>(null);
+  const pendingBackTimerRef = useRef<number | null>(null);
+
+  const clearPendingBackTimer = useCallback(() => {
+    if (pendingBackTimerRef.current !== null) {
+      window.clearTimeout(pendingBackTimerRef.current);
+      pendingBackTimerRef.current = null;
+    }
+  }, []);
+
+  const applyNavStateToUI = useCallback((state: NavState) => {
+    setIsCartOpen(state.cartOpen);
+    setActiveFilter(state.filter);
+    setSelectedProductId(state.productId);
+    setGalleryIndex(state.galleryIndex);
+    setIsQuickChatOpen(state.quickChatOpen);
+  }, []);
+
+  const pushNavState = useCallback(
+    (
+      patch: Partial<Omit<NavState, '__rrNav' | 'depth'>>,
+      options?: { replace?: boolean; scrollToSection?: boolean }
+    ) => {
+      const current = navRef.current;
+      const next: NavState = {
+        __rrNav: true,
+        depth: options?.replace ? current.depth : current.depth + 1,
+        section: patch.section ?? current.section,
+        filter: patch.filter ?? current.filter,
+        cartOpen: patch.cartOpen ?? current.cartOpen,
+        productId: patch.productId !== undefined ? patch.productId : current.productId,
+        galleryIndex:
+          patch.galleryIndex !== undefined ? patch.galleryIndex : current.galleryIndex,
+        quickChatOpen: patch.quickChatOpen ?? current.quickChatOpen,
+      };
+
+      // Avoid duplicate consecutive history entries
+      if (statesMatch(current, next)) {
+        if (options?.scrollToSection && patch.section) {
+          scrollToSectionId(patch.section);
+        }
+        return;
+      }
+
+      clearPendingBackTimer();
+
+      const nextUrl = buildUrlForState(next);
+      let didPush = false;
+
+      try {
+        if (options?.replace) {
+          window.history.replaceState(next, '', nextUrl);
+        } else {
+          window.history.pushState(next, '', nextUrl);
+          didPush = true;
+        }
+      } catch {
+        // Fallback if History API is restricted in an embedded frame
+      }
+
+      // Only advance depth when pushState actually added a real history entry
+      if (!options?.replace && !didPush) {
+        next.depth = current.depth;
+      }
+
+      navRef.current = next;
+      applyNavStateToUI(next);
+
+      if (options?.scrollToSection && patch.section) {
+        scrollToSectionId(patch.section);
+      }
+    },
+    [applyNavStateToUI, clearPendingBackTimer]
+  );
+
+  // Seed initial history entry (replaceState only, so Home back exits normally)
+  // and listen for Android physical Back button / browser popstate events
+  useEffect(() => {
+    const initial = navRef.current;
+    try {
+      window.history.replaceState(initial, '', buildUrlForState(initial));
+    } catch {
+      // Ignore if sandboxed
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      clearPendingBackTimer();
+      const previous = navRef.current;
+      const incoming = event.state;
+
+      if (isNavState(incoming)) {
+        const sanitized: NavState = {
+          __rrNav: true,
+          depth: typeof incoming.depth === 'number' && incoming.depth >= 0 ? incoming.depth : 0,
+          section: VALID_SECTIONS.has(incoming.section) ? incoming.section : 'home',
+          filter: incoming.filter ?? 'all',
+          cartOpen: Boolean(incoming.cartOpen),
+          productId:
+            incoming.productId && PRODUCT_MAP[incoming.productId]
+              ? incoming.productId
+              : null,
+          galleryIndex:
+            typeof incoming.galleryIndex === 'number' &&
+            incoming.galleryIndex >= 0 &&
+            incoming.galleryIndex < GALLERY_ITEMS.length
+              ? incoming.galleryIndex
+              : null,
+          quickChatOpen: Boolean(incoming.quickChatOpen),
+        };
+
+        navRef.current = sanitized;
+        applyNavStateToUI(sanitized);
+
+        // Scroll to the target section only when navigating between sections with no overlay open
+        const noOverlayOpen =
+          !sanitized.cartOpen &&
+          !sanitized.productId &&
+          sanitized.galleryIndex === null &&
+          !sanitized.quickChatOpen;
+        const cameFromOverlay =
+          previous.cartOpen ||
+          Boolean(previous.productId) ||
+          previous.galleryIndex !== null ||
+          previous.quickChatOpen;
+
+        if (noOverlayOpen && !cameFromOverlay && sanitized.section !== previous.section) {
+          scrollToSectionId(sanitized.section);
+        }
+        return;
+      }
+
+      // Unmarked history state (e.g. external hash change): return cleanly to safe base state
+      const fallback: NavState = {
+        __rrNav: true,
+        depth: 0,
+        section: 'home',
+        filter: previous.filter,
+        cartOpen: false,
+        productId: null,
+        galleryIndex: null,
+        quickChatOpen: false,
+      };
+      navRef.current = fallback;
+      applyNavStateToUI(fallback);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      clearPendingBackTimer();
+      if (addedTimerRef.current !== null) {
+        window.clearTimeout(addedTimerRef.current);
+      }
+    };
+  }, [applyNavStateToUI, clearPendingBackTimer]);
 
   useEffect(() => {
     try {
@@ -55,27 +353,193 @@ export default function App() {
 
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  const handleAddToCart = (productId: string, qtyToAdd = 1) => {
-    if (!PRODUCT_MAP[productId]) return;
-    setCart((prev) => {
-      const existingIndex = prev.findIndex(
-        (item) => item.productId === productId
-      );
-      if (existingIndex === -1) {
-        return [...prev, { productId, qty: qtyToAdd }];
+  // Close current overlay using history.back() when an internal history entry exists
+  // so UI close buttons and Android's physical back button behave identically with zero duplicates
+  const closeActiveOverlay = useCallback(
+    (overlay: 'cart' | 'product' | 'gallery' | 'quick-chat') => {
+      if (pendingBackTimerRef.current !== null) {
+        return;
       }
-      return prev.map((item, idx) =>
-        idx === existingIndex ? { ...item, qty: item.qty + qtyToAdd } : item
+
+      const current = navRef.current;
+      const closedPatch: Partial<Omit<NavState, '__rrNav' | 'depth'>> =
+        overlay === 'quick-chat'
+          ? { quickChatOpen: false }
+          : overlay === 'cart'
+            ? { cartOpen: false, quickChatOpen: false }
+            : overlay === 'product'
+              ? { productId: null, quickChatOpen: false }
+              : { galleryIndex: null };
+
+      const closeInPlace = (decrementDepth: boolean) => {
+        const latest = navRef.current;
+        const fallbackNext: NavState = {
+          ...latest,
+          ...closedPatch,
+          depth: decrementDepth ? Math.max(0, latest.depth - 1) : latest.depth,
+        };
+        navRef.current = fallbackNext;
+        try {
+          window.history.replaceState(
+            fallbackNext,
+            '',
+            buildUrlForState(fallbackNext)
+          );
+        } catch {
+          // Ignore if sandboxed
+        }
+        applyNavStateToUI(fallbackNext);
+      };
+
+      const canGoBackInHistory =
+        current.depth > 0 &&
+        isNavState(window.history.state) &&
+        window.history.state.depth > 0;
+
+      if (canGoBackInHistory) {
+        const beforeState = current;
+        try {
+          window.history.back();
+        } catch {
+          closeInPlace(true);
+          return;
+        }
+
+        // Safety net if popstate is suppressed or delayed (e.g. embedded frames or mobile WebViews)
+        pendingBackTimerRef.current = window.setTimeout(() => {
+          pendingBackTimerRef.current = null;
+          if (statesMatch(navRef.current, beforeState)) {
+            closeInPlace(true);
+          }
+        }, 120);
+        return;
+      }
+
+      // Loaded directly on an overlay hash or History API unavailable: replace cleanly in-place
+      closeInPlace(false);
+    },
+    [applyNavStateToUI]
+  );
+
+  const handleNavigateSection = useCallback(
+    (sectionId: string) => {
+      const target = VALID_SECTIONS.has(sectionId) ? sectionId : 'home';
+      pushNavState(
+        {
+          section: target,
+          cartOpen: false,
+          productId: null,
+          galleryIndex: null,
+          quickChatOpen: false,
+        },
+        { scrollToSection: true }
       );
+    },
+    [pushNavState]
+  );
+
+  const handleOpenCart = useCallback(() => {
+    pushNavState({
+      cartOpen: true,
+      productId: null,
+      galleryIndex: null,
+      quickChatOpen: false,
     });
+  }, [pushNavState]);
 
-    setJustAddedId(productId);
-    window.setTimeout(() => {
-      setJustAddedId((curr) => (curr === productId ? null : curr));
-    }, 1200);
+  const handleCloseCart = useCallback(() => {
+    closeActiveOverlay('cart');
+  }, [closeActiveOverlay]);
 
-    setIsCartOpen(true);
-  };
+  const handleOpenQuickChat = useCallback(() => {
+    // Keep underlying CartDrawer or ProductModal open so Back closes Quick Chat FIRST
+    pushNavState({ quickChatOpen: true });
+  }, [pushNavState]);
+
+  const handleCloseQuickChat = useCallback(() => {
+    closeActiveOverlay('quick-chat');
+  }, [closeActiveOverlay]);
+
+  const handleSelectProduct = useCallback(
+    (productId: string | null) => {
+      if (productId === null) {
+        closeActiveOverlay('product');
+        return;
+      }
+      if (!PRODUCT_MAP[productId]) return;
+      pushNavState({
+        productId,
+        cartOpen: false,
+        galleryIndex: null,
+        quickChatOpen: false,
+      });
+    },
+    [closeActiveOverlay, pushNavState]
+  );
+
+  const handleGalleryIndexChange = useCallback(
+    (nextIndex: number | null) => {
+      if (nextIndex === null) {
+        closeActiveOverlay('gallery');
+        return;
+      }
+      const alreadyOpen = navRef.current.galleryIndex !== null;
+      pushNavState(
+        {
+          section: 'gallery',
+          galleryIndex: nextIndex,
+          cartOpen: false,
+          productId: null,
+          quickChatOpen: false,
+        },
+        // Sliding prev/next inside the open lightbox replaces instead of piling up 15 Back presses
+        { replace: alreadyOpen }
+      );
+    },
+    [closeActiveOverlay, pushNavState]
+  );
+
+  const handleFilterChange = useCallback(
+    (filter: FilterCategory) => {
+      pushNavState({ section: 'products', filter });
+    },
+    [pushNavState]
+  );
+
+  const handleAddToCart = useCallback(
+    (productId: string, qtyToAdd = 1) => {
+      if (!PRODUCT_MAP[productId]) return;
+      setCart((prev) => {
+        const existingIndex = prev.findIndex(
+          (item) => item.productId === productId
+        );
+        if (existingIndex === -1) {
+          return [...prev, { productId, qty: qtyToAdd }];
+        }
+        return prev.map((item, idx) =>
+          idx === existingIndex ? { ...item, qty: item.qty + qtyToAdd } : item
+        );
+      });
+
+      setJustAddedId(productId);
+      if (addedTimerRef.current !== null) {
+        window.clearTimeout(addedTimerRef.current);
+      }
+      addedTimerRef.current = window.setTimeout(() => {
+        setJustAddedId((curr) => (curr === productId ? null : curr));
+      }, 1200);
+
+      // Single atomic pushState transition into Cart so pressing Back returns straight
+      // to the previous section, ProductModal, or GalleryLightbox without cancelling itself
+      pushNavState({
+        cartOpen: true,
+        productId: null,
+        galleryIndex: null,
+        quickChatOpen: false,
+      });
+    },
+    [pushNavState]
+  );
 
   const handleUpdateQty = (productId: string, delta: number) => {
     setCart((prev) =>
@@ -101,31 +565,39 @@ export default function App() {
     ? PRODUCT_MAP[selectedProductId] ?? null
     : null;
 
+  const quickChatContext: QuickChatContext = selectedProduct
+    ? { kind: 'product', product: selectedProduct }
+    : isCartOpen && cart.length > 0
+      ? { kind: 'cart', items: cart }
+      : { kind: 'general' };
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <Header
         cartCount={totalItems}
-        onOpenCart={() => setIsCartOpen(true)}
+        onOpenCart={handleOpenCart}
+        onNavigateSection={handleNavigateSection}
       />
 
       <main className="flex-1">
         <HeroSection
           onAddToCart={(id) => handleAddToCart(id, 1)}
-          onSelectProduct={setSelectedProductId}
+          onSelectProduct={handleSelectProduct}
+          onNavigateSection={handleNavigateSection}
         />
 
         <ProductsSection
           activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
+          onFilterChange={handleFilterChange}
           onAddToCart={(id) => handleAddToCart(id, 1)}
-          onSelectProduct={setSelectedProductId}
+          onSelectProduct={handleSelectProduct}
           justAddedId={justAddedId}
         />
 
         <AboutServicesSection />
 
         <GallerySection
-          onSelectGalleryIndex={setGalleryIndex}
+          onSelectGalleryIndex={handleGalleryIndexChange}
           onAddToCart={(id) => handleAddToCart(id, 1)}
         />
 
@@ -137,22 +609,33 @@ export default function App() {
       <CartDrawer
         isOpen={isCartOpen}
         items={cart}
-        onClose={() => setIsCartOpen(false)}
+        onClose={handleCloseCart}
+        onOpenQuickChat={handleOpenQuickChat}
+        onBrowseCollection={() => handleNavigateSection('products')}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+        isTopOverlay={!isQuickChatOpen}
       />
 
       <ProductModal
         product={selectedProduct}
-        onClose={() => setSelectedProductId(null)}
+        onClose={() => handleSelectProduct(null)}
         onAddToCart={handleAddToCart}
+        onOpenQuickChat={handleOpenQuickChat}
+        isTopOverlay={!isQuickChatOpen}
       />
 
       <GalleryLightbox
         activeIndex={galleryIndex}
-        onChangeIndex={setGalleryIndex}
+        onChangeIndex={handleGalleryIndexChange}
         onAddToCart={(id) => handleAddToCart(id, 1)}
+      />
+
+      <QuickChatModal
+        isOpen={isQuickChatOpen}
+        context={quickChatContext}
+        onClose={handleCloseQuickChat}
       />
     </div>
   );

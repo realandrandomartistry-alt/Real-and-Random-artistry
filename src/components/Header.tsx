@@ -14,9 +14,14 @@ const NAV_LINKS = [
 interface HeaderProps {
   cartCount: number;
   onOpenCart: () => void;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
-export function Header({ cartCount, onOpenCart }: HeaderProps) {
+export function Header({
+  cartCount,
+  onOpenCart,
+  onNavigateSection,
+}: HeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -53,6 +58,12 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
         {/* Brand Logo & Wordmark */}
         <a
           href="#home"
+          onClick={(e) => {
+            if (onNavigateSection) {
+              e.preventDefault();
+              onNavigateSection('home');
+            }
+          }}
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
         >
           <img
@@ -81,6 +92,12 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
               <a
                 key={link.id}
                 href={link.href}
+                onClick={(e) => {
+                  if (onNavigateSection) {
+                    e.preventDefault();
+                    onNavigateSection(link.id);
+                  }
+                }}
                 className={`font-label text-label-lg pb-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-light-primary border-light-primary'
@@ -147,7 +164,13 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
                 <a
                   key={link.id}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    if (onNavigateSection) {
+                      e.preventDefault();
+                      onNavigateSection(link.id);
+                    }
+                  }}
                   className={`px-3 py-2.5 rounded font-label text-label-lg transition-colors ${
                     isActive
                       ? 'bg-light-surface-container text-light-primary'

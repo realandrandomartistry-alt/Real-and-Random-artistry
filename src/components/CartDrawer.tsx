@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import {
   MessageCircle,
+  MessageSquareText,
   Minus,
   Plus,
   ShoppingBag,
@@ -19,34 +20,41 @@ interface CartDrawerProps {
   isOpen: boolean;
   items: CartItem[];
   onClose: () => void;
+  onOpenQuickChat?: () => void;
+  onBrowseCollection?: () => void;
   onUpdateQty: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
   onClearCart: () => void;
+  isTopOverlay?: boolean;
 }
 
 export function CartDrawer({
   isOpen,
   items,
   onClose,
+  onOpenQuickChat,
+  onBrowseCollection,
   onUpdateQty,
   onRemoveItem,
   onClearCart,
+  isTopOverlay = true,
 }: CartDrawerProps) {
   useEffect(() => {
     if (!isOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (isTopOverlay && event.key === 'Escape') {
         onClose();
       }
     };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isTopOverlay, onClose]);
 
   if (!isOpen) return null;
 
@@ -114,11 +122,14 @@ export function CartDrawer({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close shopping cart"
-            className="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors cursor-pointer"
+            className="relative z-10 shrink-0 inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors cursor-pointer touch-manipulation"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-4 h-4 pointer-events-none" aria-hidden="true" />
           </button>
         </div>
 
@@ -136,7 +147,14 @@ export function CartDrawer({
               </p>
               <a
                 href="#products"
-                onClick={onClose}
+                onClick={(e) => {
+                  if (onBrowseCollection) {
+                    e.preventDefault();
+                    onBrowseCollection();
+                  } else {
+                    onClose();
+                  }
+                }}
                 className="mt-1 inline-flex items-center justify-center px-5 py-2 rounded border border-light-outline-variant font-label text-label-lg text-light-primary hover:bg-light-surface-container-low transition-colors"
               >
                 Browse Collection
@@ -217,19 +235,32 @@ export function CartDrawer({
             </span>
           </div>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity min-h-[44px]"
-          >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
-            <span>
-              {resolvedItems.length === 0
-                ? 'Enquire on WhatsApp'
-                : 'Order via WhatsApp'}
-            </span>
-          </a>
+          <div className="flex flex-col gap-2">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity min-h-[44px]"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {resolvedItems.length === 0
+                  ? 'Enquire on WhatsApp'
+                  : 'Order via WhatsApp'}
+              </span>
+            </a>
+
+            {onOpenQuickChat && (
+              <button
+                type="button"
+                onClick={onOpenQuickChat}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:bg-light-surface-container-low transition-colors min-h-[40px] cursor-pointer"
+              >
+                <MessageSquareText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Quick Chat · Ask Questions</span>
+              </button>
+            )}
+          </div>
         </div>
       </aside>
     </div>

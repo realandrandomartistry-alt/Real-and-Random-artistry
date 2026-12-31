@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle, Minus, Plus, ShoppingCart, X } from 'lucide-react';
+import {
+  MessageCircle,
+  MessageSquareText,
+  Minus,
+  Plus,
+  ShoppingCart,
+  X,
+} from 'lucide-react';
 import {
   Product,
   buildWhatsAppUrl,
@@ -11,12 +18,16 @@ interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
   onAddToCart: (productId: string, qty: number) => void;
+  onOpenQuickChat?: () => void;
+  isTopOverlay?: boolean;
 }
 
 export function ProductModal({
   product,
   onClose,
   onAddToCart,
+  onOpenQuickChat,
+  isTopOverlay = true,
 }: ProductModalProps) {
   const [qty, setQty] = useState(1);
 
@@ -26,19 +37,20 @@ export function ProductModal({
 
   useEffect(() => {
     if (!product) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (isTopOverlay && event.key === 'Escape') {
         onClose();
       }
     };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [product, onClose]);
+  }, [product, isTopOverlay, onClose]);
 
   if (!product) return null;
 
@@ -171,7 +183,6 @@ export function ProductModal({
               type="button"
               onClick={() => {
                 onAddToCart(product.id, qty);
-                onClose();
               }}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors min-h-[42px] cursor-pointer"
             >
@@ -181,15 +192,28 @@ export function ProductModal({
               </span>
             </button>
 
-            <a
-              href={enquiryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant text-whatsapp font-label text-label-lg hover:bg-light-surface-container-low transition-colors min-h-[42px]"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Enquire on WhatsApp</span>
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href={enquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant text-whatsapp font-label text-label-lg hover:bg-light-surface-container-low transition-colors min-h-[42px] whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+
+              {onOpenQuickChat && (
+                <button
+                  type="button"
+                  onClick={onOpenQuickChat}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors min-h-[42px] whitespace-nowrap cursor-pointer"
+                >
+                  <MessageSquareText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Quick Chat</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

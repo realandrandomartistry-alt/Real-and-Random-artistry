@@ -10,11 +10,13 @@ import { StudioImage } from './StudioImage';
 interface HeroSectionProps {
   onAddToCart: (productId: string) => void;
   onSelectProduct: (productId: string) => void;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
 export function HeroSection({
   onAddToCart,
   onSelectProduct,
+  onNavigateSection,
 }: HeroSectionProps) {
   const featured = PRODUCT_MAP['autumn-card'];
   const customEnquiryHref = buildWhatsAppUrl(
@@ -58,6 +60,12 @@ export function HeroSection({
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
             <a
               href="#products"
+              onClick={(e) => {
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection('products');
+                }
+              }}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap min-h-[44px]"
             >
               <span>Browse Collection</span>
