@@ -10,10 +10,10 @@ import {
 } from 'lucide-react';
 import {
   CartItem,
-  PRODUCT_MAP,
   buildWhatsAppUrl,
   formatINR,
 } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 import { StudioImage } from './StudioImage';
 
 interface CartDrawerProps {
@@ -39,6 +39,7 @@ export function CartDrawer({
   onClearCart,
   isTopOverlay = true,
 }: CartDrawerProps) {
+  const { productMap, contactContent } = useSiteData();
   useEffect(() => {
     if (!isOpen) return;
     const originalOverflow = document.body.style.overflow;
@@ -60,7 +61,7 @@ export function CartDrawer({
 
   const resolvedItems = items
     .map((item) => {
-      const product = PRODUCT_MAP[item.productId];
+      const product = productMap[item.productId];
       return product ? { ...item, product } : null;
     })
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
@@ -72,8 +73,8 @@ export function CartDrawer({
 
   const whatsappSummary =
     resolvedItems.length === 0
-      ? 'Hi Real and Random, I would like to enquire about your products.'
-      : `Hi Real and Random, I would like to order: ${resolvedItems
+      ? `Hi ${contactContent.name}, I would like to enquire about your products.`
+      : `Hi ${contactContent.name}, I would like to order: ${resolvedItems
           .map(
             (entry) =>
               `${entry.qty}x ${entry.product.name} (${formatINR(
@@ -82,7 +83,7 @@ export function CartDrawer({
           )
           .join(', ')}. Total: ${formatINR(subtotal)}.`;
 
-  const whatsappHref = buildWhatsAppUrl(whatsappSummary);
+  const whatsappHref = buildWhatsAppUrl(whatsappSummary, contactContent.phoneRaw);
 
   return (
     <div

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Eye, ShoppingBag } from 'lucide-react';
-import { GalleryItem, PRODUCT_MAP, formatINR } from '../data/catalog';
+import { GalleryItem, formatINR } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 import { StudioImage } from './StudioImage';
 
 interface GradientCarouselProps {
@@ -39,10 +40,11 @@ export function GradientCarousel({
   onInspect,
   onAddToCart,
 }: GradientCarouselProps) {
+  const { productMap } = useSiteData();
   const total = items.length;
   const safeActiveIndex = total > 0 ? mod(activeIndex, total) : 0;
   const activeItem = items[safeActiveIndex];
-  const activeProduct = activeItem ? PRODUCT_MAP[activeItem.productId] : undefined;
+  const activeProduct = activeItem ? productMap[activeItem.productId] : undefined;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -451,9 +453,9 @@ export function GradientCarousel({
                 <span className="font-headline text-sm sm:text-base font-semibold text-light-on-surface truncate">
                   {item.title}
                 </span>
-                {PRODUCT_MAP[item.productId] && (
+                {productMap[item.productId] && (
                   <span className="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">
-                    {formatINR(PRODUCT_MAP[item.productId].price)}
+                    {formatINR(productMap[item.productId].price)}
                   </span>
                 )}
               </div>

@@ -1,6 +1,8 @@
 export type ProductCategory = 'cards' | 'bookmarks' | 'sets';
 export type FilterCategory = 'all' | ProductCategory;
 
+export type ServiceIcon = 'mail' | 'bookmark' | 'palette' | 'gift' | 'sparkles';
+
 export interface Product {
   id: string;
   name: string;
@@ -15,6 +17,9 @@ export interface Product {
   editionNote: string;
   image: string;
   alt: string;
+  available?: boolean;
+  featured?: boolean;
+  sortOrder?: number;
 }
 
 export interface GalleryItem {
@@ -26,6 +31,68 @@ export interface GalleryItem {
   alt: string;
   tintColor: string;
   accentGlow: string;
+  visible?: boolean;
+  featured?: boolean;
+  sortOrder?: number;
+}
+
+export interface ServiceItem {
+  id: string;
+  icon: ServiceIcon;
+  title: string;
+  description: string;
+  image?: string;
+  sortOrder?: number;
+}
+
+export interface HomeContent {
+  bannerUrl: string;
+  bannerAlt: string;
+  locationShort: string;
+  heroHeading: string;
+  heroDescription: string;
+  featuredProductId: string;
+  productsKicker: string;
+  productsHeading: string;
+  galleryKicker: string;
+  galleryHeading: string;
+}
+
+export interface AboutContent {
+  kicker: string;
+  heading: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface ContactContent {
+  name: string;
+  tagline: string;
+  locationShort: string;
+  address: string;
+  serviceArea: string;
+  phoneDisplay: string;
+  phoneRaw: string;
+  phoneShort: string;
+  hours: string;
+  email: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  contactKicker: string;
+  contactHeading: string;
+  contactDescription: string;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  action: 'create' | 'update' | 'delete' | 'seed';
+  entityType: 'product' | 'gallery' | 'service' | 'home' | 'about' | 'contact' | 'catalog';
+  entityId: string;
+  summary: string;
+  actorUid: string;
+  actorEmail: string;
+  createdAtMs: number;
 }
 
 export interface CartItem {
@@ -437,34 +504,86 @@ export const FILTER_TABS: { id: FilterCategory; label: string }[] = [
   { id: 'sets', label: 'Gift Sets' },
 ];
 
-export const SERVICES = [
+export const SERVICES: ServiceItem[] = [
   {
     id: 'handmade-cards',
-    icon: 'mail' as const,
+    icon: 'mail',
     title: 'Handmade Cards',
     description:
       'Custom-sized greeting cards with personalized notes and seasonal watercolor themes.',
+    image: '',
+    sortOrder: 0,
   },
   {
     id: 'artisan-bookmarks',
-    icon: 'bookmark' as const,
+    icon: 'bookmark',
     title: 'Artisan Bookmarks',
     description:
       'Thick textured paper bookmarks painted with botanicals, quotes, and keepsake tassels.',
+    image: '',
+    sortOrder: 1,
   },
   {
     id: 'original-paintings',
-    icon: 'palette' as const,
+    icon: 'palette',
     title: 'Original Paintings',
     description:
       'Small-batch landscapes and bespoke commissions ready to frame for your space.',
+    image: '',
+    sortOrder: 2,
   },
 ];
+
+export const DEFAULT_HOME_CONTENT: HomeContent = {
+  bannerUrl: STUDIO_INFO.logoUrl,
+  bannerAlt: 'Real and Random — a little art, a little wonder.',
+  locationShort: STUDIO_INFO.locationShort,
+  heroHeading: 'Thoughtfully crafted cards, bookmarks & paintings.',
+  heroDescription:
+    'We are a home-based creative business specializing in handmade greeting cards, bookmarks, and paintings. Each piece is painted and assembled by hand to bring a personal touch to every occasion.',
+  featuredProductId: 'autumn-card',
+  productsKicker: 'Handmade Catalog',
+  productsHeading: 'Original Works for Sale',
+  galleryKicker: 'Studio Gallery',
+  galleryHeading: 'Recent Pieces from the Desk',
+};
+
+export const DEFAULT_ABOUT_CONTENT: AboutContent = {
+  kicker: 'About Us',
+  heading: 'A quiet studio in Jabalpur, crafted by hand.',
+  description:
+    'Real and Random began with a simple love for paper, pigments, and personal keepsakes. From our home studio at H.I.G.-D-19, we create one-of-a-kind greeting cards, bookmarks, and paintings meant to be held, gifted, and treasured.',
+  image: '',
+  imageAlt: 'Real and Random handmade studio',
+};
+
+export const DEFAULT_CONTACT_CONTENT: ContactContent = {
+  name: STUDIO_INFO.name,
+  tagline: STUDIO_INFO.tagline,
+  locationShort: STUDIO_INFO.locationShort,
+  address: STUDIO_INFO.address,
+  serviceArea: STUDIO_INFO.serviceArea,
+  phoneDisplay: STUDIO_INFO.phoneDisplay,
+  phoneRaw: STUDIO_INFO.phoneRaw,
+  phoneShort: STUDIO_INFO.phoneShort,
+  hours: STUDIO_INFO.hours,
+  email: STUDIO_INFO.email,
+  instagramHandle: STUDIO_INFO.instagramHandle,
+  instagramUrl: STUDIO_INFO.instagramUrl,
+  contactKicker: 'Contact & Orders',
+  contactHeading: 'Commission a piece or order directly.',
+  contactDescription:
+    'Have a special occasion in mind? Reach out on WhatsApp for custom greeting cards, bulk bookmarks, or original paintings. We are open 24 hours for online enquiries.',
+};
 
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${STUDIO_INFO.phoneRaw}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppUrl(
+  message: string,
+  phoneRaw: string = STUDIO_INFO.phoneRaw
+): string {
+  const digitsOnly = phoneRaw.replace(/\D/g, '') || STUDIO_INFO.phoneRaw;
+  return `https://wa.me/${digitsOnly}?text=${encodeURIComponent(message)}`;
 }

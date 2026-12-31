@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'realandrandomartistry@gmail.com';
+    }
+
+    match /media/{folder}/{fileName} {
+      // Uploaded studio media is publicly viewable on the storefront
+      allow read: if folder in ['products', 'gallery', 'services', 'banners', 'about'];
+
+      // Only the verified Super Admin may upload or delete optimized images (<= 5 MB)
+      allow create, update: if isAdmin()
+        && folder in ['products', 'gallery', 'services', 'banners', 'about']
+        && fileName.matches('^[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$')
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+
+      allow delete: if isAdmin()
+        && folder in ['products', 'gallery', 'services', 'banners', 'about'];
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

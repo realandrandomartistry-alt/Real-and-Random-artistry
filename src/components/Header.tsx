@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
+import { buildWhatsAppUrl } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 
 const NAV_LINKS = [
   { href: '#home', id: 'home', label: 'Home' },
   { href: '#products', id: 'products', label: 'Products' },
+  { href: '#gallery', id: 'gallery', label: 'Gallery' },
   { href: '#about', id: 'about', label: 'About Us' },
   { href: '#services', id: 'services', label: 'Services' },
-  { href: '#gallery', id: 'gallery', label: 'Gallery' },
   { href: '#contact', id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -22,6 +23,7 @@ export function Header({
   onOpenCart,
   onNavigateSection,
 }: HeaderProps) {
+  const { contactContent } = useSiteData();
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -30,12 +32,14 @@ export function Header({
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 120;
       let current = 'home';
+      let currentTop = -Infinity;
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
           const top = el.getBoundingClientRect().top + window.scrollY;
-          if (scrollPosition >= top) {
+          if (scrollPosition >= top && top >= currentTop) {
+            currentTop = top;
             current = id;
           }
         }
@@ -49,7 +53,8 @@ export function Header({
   }, []);
 
   const whatsappHref = buildWhatsAppUrl(
-    'Hi Real and Random, I would like to enquire about a handmade piece.'
+    `Hi ${contactContent.name}, I would like to enquire about a handmade piece.`,
+    contactContent.phoneRaw
   );
 
   return (
@@ -77,7 +82,7 @@ export function Header({
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain shrink-0"
           />
           <span className="font-headline text-xl sm:text-headline-md text-light-primary">
-            {STUDIO_INFO.name}
+            {contactContent.name}
           </span>
         </a>
 

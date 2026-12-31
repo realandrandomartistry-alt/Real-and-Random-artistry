@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { AboutServicesSection } from './components/AboutServicesSection';
+import { AdminDashboard } from './components/admin/AdminDashboard';
+import { AdminGate } from './components/admin/AdminGate';
 import { CartDrawer } from './components/CartDrawer';
 import { ContactSection } from './components/ContactSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { GallerySection } from './components/GallerySection';
@@ -10,6 +14,8 @@ import { HeroSection } from './components/HeroSection';
 import { ProductModal } from './components/ProductModal';
 import { ProductsSection } from './components/ProductsSection';
 import { QuickChatModal } from './components/QuickChatModal';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { SiteDataProvider, useSiteData } from './contexts/SiteDataContext';
 import {
   CartItem,
   FilterCategory,
@@ -37,6 +43,7 @@ interface NavState {
   productId: string | null;
   galleryIndex: number | null;
   quickChatOpen: boolean;
+  adminOpen: boolean;
 }
 
 function isNavState(value: unknown): value is NavState {
@@ -55,12 +62,15 @@ function statesMatch(a: NavState, b: NavState): boolean {
     a.cartOpen === b.cartOpen &&
     a.productId === b.productId &&
     a.galleryIndex === b.galleryIndex &&
-    a.quickChatOpen === b.quickChatOpen
+    a.quickChatOpen === b.quickChatOpen &&
+    a.adminOpen === b.adminOpen
   );
 }
 
 function buildUrlForState(state: NavState): string {
-  const base = window.location.pathname + window.location.search;
+  const basePath = window.location.pathname.replace(/\/admin\/?$/, '/') || '/';
+  const base = basePath + window.location.search;
+  if (state.adminOpen) return `${base}#admin`;
   if (state.quickChatOpen) return `${base}#quick-chat`;
   if (state.cartOpen) return `${base}#cart`;
   if (state.productId) return `${base}#product-${state.productId}`;
@@ -71,6 +81,8 @@ function buildUrlForState(state: NavState): string {
 
 function parseInitialNavState(): NavState {
   const existing = window.history.state;
+  const pathIsAdmin = /\/admin\/?$/.test(window.location.pathname);
+
   if (isNavState(existing)) {
     return {
       __rrNav: true,
@@ -78,17 +90,13 @@ function parseInitialNavState(): NavState {
       section: VALID_SECTIONS.has(existing.section) ? existing.section : 'home',
       filter: existing.filter ?? 'all',
       cartOpen: Boolean(existing.cartOpen),
-      productId:
-        existing.productId && PRODUCT_MAP[existing.productId]
-          ? existing.productId
-          : null,
+      productId: typeof existing.productId === 'string' && existing.productId ? existing.productId : null,
       galleryIndex:
-        typeof existing.galleryIndex === 'number' &&
-        existing.galleryIndex >= 0 &&
-        existing.galleryIndex < GALLERY_ITEMS.length
+        typeof existing.galleryIndex === 'number' && existing.galleryIndex >= 0
           ? existing.galleryIndex
           : null,
       quickChatOpen: Boolean(existing.quickChatOpen),
+      adminOpen: Boolean(existing.adminOpen) || pathIsAdmin,
     };
   }
 
@@ -98,8 +106,11 @@ function parseInitialNavState(): NavState {
   let productId: string | null = null;
   let galleryIndex: number | null = null;
   let quickChatOpen = false;
+  let adminOpen = pathIsAdmin;
 
-  if (rawHash === 'quick-chat') {
+  if (rawHash === 'admin') {
+    adminOpen = true;
+  } else if (rawHash === 'quick-chat') {
     quickChatOpen = true;
   } else if (rawHash === 'cart') {
     cartOpen = true;
@@ -125,6 +136,7 @@ function parseInitialNavState(): NavState {
     productId,
     galleryIndex,
     quickChatOpen,
+    adminOpen,
   };
 }
 
@@ -150,7 +162,7 @@ function loadInitialCart(): CartItem[] {
       return parsed.filter(
         (entry): entry is CartItem =>
           typeof entry?.productId === 'string' &&
-          Boolean(PRODUCT_MAP[entry.productId]) &&
+          entry.productId.length > 0 &&
           typeof entry?.qty === 'number' &&
           entry.qty > 0
       );
@@ -161,7 +173,10 @@ function loadInitialCart(): CartItem[] {
   return [{ productId: 'autumn-card', qty: 1 }];
 }
 
-export default function App() {
+function AppShell() {
+  const { authReady, isAuthorizedAdmin } = useAuth();
+  const { productMap } = useSiteData();
+
   const initialNavRef = useRef<NavState | null>(null);
   if (initialNavRef.current === null) {
     initialNavRef.current = parseInitialNavState();
@@ -183,9 +198,11 @@ export default function App() {
   const [isQuickChatOpen, setIsQuickChatOpen] = useState<boolean>(
     initialNavRef.current.quickChatOpen
   );
+  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(
+    initialNavRef.current.adminOpen
+  );
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
 
-  // Always holds the latest committed history state to prevent stale closures & duplicate entries
   const navRef = useRef<NavState>(initialNavRef.current);
   const addedTimerRef = useRef<number | null>(null);
   const pendingBackTimerRef = useRef<number | null>(null);
@@ -203,6 +220,7 @@ export default function App() {
     setSelectedProductId(state.productId);
     setGalleryIndex(state.galleryIndex);
     setIsQuickChatOpen(state.quickChatOpen);
+    setIsAdminOpen(state.adminOpen);
   }, []);
 
   const pushNavState = useCallback(
@@ -221,9 +239,9 @@ export default function App() {
         galleryIndex:
           patch.galleryIndex !== undefined ? patch.galleryIndex : current.galleryIndex,
         quickChatOpen: patch.quickChatOpen ?? current.quickChatOpen,
+        adminOpen: patch.adminOpen ?? current.adminOpen,
       };
 
-      // Avoid duplicate consecutive history entries
       if (statesMatch(current, next)) {
         if (options?.scrollToSection && patch.section) {
           scrollToSectionId(patch.section);
@@ -247,7 +265,6 @@ export default function App() {
         // Fallback if History API is restricted in an embedded frame
       }
 
-      // Only advance depth when pushState actually added a real history entry
       if (!options?.replace && !didPush) {
         next.depth = current.depth;
       }
@@ -256,14 +273,12 @@ export default function App() {
       applyNavStateToUI(next);
 
       if (options?.scrollToSection && patch.section) {
-        scrollToSectionId(patch.section);
+        window.setTimeout(() => scrollToSectionId(patch.section!), 0);
       }
     },
     [applyNavStateToUI, clearPendingBackTimer]
   );
 
-  // Seed initial history entry (replaceState only, so Home back exits normally)
-  // and listen for Android physical Back button / browser popstate events
   useEffect(() => {
     const initial = navRef.current;
     try {
@@ -285,32 +300,32 @@ export default function App() {
           filter: incoming.filter ?? 'all',
           cartOpen: Boolean(incoming.cartOpen),
           productId:
-            incoming.productId && PRODUCT_MAP[incoming.productId]
+            typeof incoming.productId === 'string' && incoming.productId
               ? incoming.productId
               : null,
           galleryIndex:
-            typeof incoming.galleryIndex === 'number' &&
-            incoming.galleryIndex >= 0 &&
-            incoming.galleryIndex < GALLERY_ITEMS.length
+            typeof incoming.galleryIndex === 'number' && incoming.galleryIndex >= 0
               ? incoming.galleryIndex
               : null,
           quickChatOpen: Boolean(incoming.quickChatOpen),
+          adminOpen: Boolean(incoming.adminOpen),
         };
 
         navRef.current = sanitized;
         applyNavStateToUI(sanitized);
 
-        // Scroll to the target section only when navigating between sections with no overlay open
         const noOverlayOpen =
           !sanitized.cartOpen &&
           !sanitized.productId &&
           sanitized.galleryIndex === null &&
-          !sanitized.quickChatOpen;
+          !sanitized.quickChatOpen &&
+          !sanitized.adminOpen;
         const cameFromOverlay =
           previous.cartOpen ||
           Boolean(previous.productId) ||
           previous.galleryIndex !== null ||
-          previous.quickChatOpen;
+          previous.quickChatOpen ||
+          previous.adminOpen;
 
         if (noOverlayOpen && !cameFromOverlay && sanitized.section !== previous.section) {
           scrollToSectionId(sanitized.section);
@@ -318,7 +333,7 @@ export default function App() {
         return;
       }
 
-      // Unmarked history state (e.g. external hash change): return cleanly to safe base state
+      const hash = window.location.hash.replace(/^#/, '');
       const fallback: NavState = {
         __rrNav: true,
         depth: 0,
@@ -328,6 +343,7 @@ export default function App() {
         productId: null,
         galleryIndex: null,
         quickChatOpen: false,
+        adminOpen: hash === 'admin',
       };
       navRef.current = fallback;
       applyNavStateToUI(fallback);
@@ -353,10 +369,8 @@ export default function App() {
 
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  // Close current overlay using history.back() when an internal history entry exists
-  // so UI close buttons and Android's physical back button behave identically with zero duplicates
   const closeActiveOverlay = useCallback(
-    (overlay: 'cart' | 'product' | 'gallery' | 'quick-chat') => {
+    (overlay: 'cart' | 'product' | 'gallery' | 'quick-chat' | 'admin') => {
       if (pendingBackTimerRef.current !== null) {
         return;
       }
@@ -369,7 +383,9 @@ export default function App() {
             ? { cartOpen: false, quickChatOpen: false }
             : overlay === 'product'
               ? { productId: null, quickChatOpen: false }
-              : { galleryIndex: null };
+              : overlay === 'admin'
+                ? { adminOpen: false }
+                : { galleryIndex: null };
 
       const closeInPlace = (decrementDepth: boolean) => {
         const latest = navRef.current;
@@ -405,7 +421,6 @@ export default function App() {
           return;
         }
 
-        // Safety net if popstate is suppressed or delayed (e.g. embedded frames or mobile WebViews)
         pendingBackTimerRef.current = window.setTimeout(() => {
           pendingBackTimerRef.current = null;
           if (statesMatch(navRef.current, beforeState)) {
@@ -415,7 +430,6 @@ export default function App() {
         return;
       }
 
-      // Loaded directly on an overlay hash or History API unavailable: replace cleanly in-place
       closeInPlace(false);
     },
     [applyNavStateToUI]
@@ -431,12 +445,28 @@ export default function App() {
           productId: null,
           galleryIndex: null,
           quickChatOpen: false,
+          adminOpen: false,
         },
         { scrollToSection: true }
       );
     },
     [pushNavState]
   );
+
+  const handleOpenAdmin = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    pushNavState({
+      adminOpen: true,
+      cartOpen: false,
+      productId: null,
+      galleryIndex: null,
+      quickChatOpen: false,
+    });
+  }, [pushNavState]);
+
+  const handleCloseAdmin = useCallback(() => {
+    closeActiveOverlay('admin');
+  }, [closeActiveOverlay]);
 
   const handleOpenCart = useCallback(() => {
     pushNavState({
@@ -452,7 +482,6 @@ export default function App() {
   }, [closeActiveOverlay]);
 
   const handleOpenQuickChat = useCallback(() => {
-    // Keep underlying CartDrawer or ProductModal open so Back closes Quick Chat FIRST
     pushNavState({ quickChatOpen: true });
   }, [pushNavState]);
 
@@ -466,7 +495,7 @@ export default function App() {
         closeActiveOverlay('product');
         return;
       }
-      if (!PRODUCT_MAP[productId]) return;
+      if (!productMap[productId]) return;
       pushNavState({
         productId,
         cartOpen: false,
@@ -474,7 +503,7 @@ export default function App() {
         quickChatOpen: false,
       });
     },
-    [closeActiveOverlay, pushNavState]
+    [closeActiveOverlay, productMap, pushNavState]
   );
 
   const handleGalleryIndexChange = useCallback(
@@ -492,7 +521,6 @@ export default function App() {
           productId: null,
           quickChatOpen: false,
         },
-        // Sliding prev/next inside the open lightbox replaces instead of piling up 15 Back presses
         { replace: alreadyOpen }
       );
     },
@@ -508,7 +536,8 @@ export default function App() {
 
   const handleAddToCart = useCallback(
     (productId: string, qtyToAdd = 1) => {
-      if (!PRODUCT_MAP[productId]) return;
+      const target = productMap[productId];
+      if (!target || target.available === false) return;
       setCart((prev) => {
         const existingIndex = prev.findIndex(
           (item) => item.productId === productId
@@ -529,8 +558,6 @@ export default function App() {
         setJustAddedId((curr) => (curr === productId ? null : curr));
       }, 1200);
 
-      // Single atomic pushState transition into Cart so pressing Back returns straight
-      // to the previous section, ProductModal, or GalleryLightbox without cancelling itself
       pushNavState({
         cartOpen: true,
         productId: null,
@@ -538,7 +565,7 @@ export default function App() {
         quickChatOpen: false,
       });
     },
-    [pushNavState]
+    [productMap, pushNavState]
   );
 
   const handleUpdateQty = (productId: string, delta: number) => {
@@ -561,8 +588,27 @@ export default function App() {
     setCart([]);
   };
 
+  if (isAdminOpen) {
+    if (!authReady) {
+      return (
+        <div className="min-h-screen bg-light-surface text-light-on-surface flex items-center justify-center p-6">
+          <div className="flex items-center gap-3 font-body text-body-md text-light-on-surface-variant">
+            <Loader2 className="w-5 h-5 animate-spin text-light-primary" aria-hidden="true" />
+            <span>Verifying access…</span>
+          </div>
+        </div>
+      );
+    }
+
+    if (!isAuthorizedAdmin) {
+      return <AdminGate onBackToSite={handleCloseAdmin} />;
+    }
+
+    return <AdminDashboard onBackToSite={handleCloseAdmin} />;
+  }
+
   const selectedProduct = selectedProductId
-    ? PRODUCT_MAP[selectedProductId] ?? null
+    ? productMap[selectedProductId] ?? null
     : null;
 
   const quickChatContext: QuickChatContext = selectedProduct
@@ -604,7 +650,7 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <Footer />
+      <Footer onOpenAdmin={handleOpenAdmin} />
 
       <CartDrawer
         isOpen={isCartOpen}
@@ -638,5 +684,17 @@ export default function App() {
         onClose={handleCloseQuickChat}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AuthProvider>
+        <SiteDataProvider>
+          <AppShell />
+        </SiteDataProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

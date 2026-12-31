@@ -6,6 +6,7 @@ import {
   buildQuickChatWhatsAppUrl,
   getQuickChatContextLabel,
 } from '../data/quickChat';
+import { useSiteData } from '../contexts/SiteDataContext';
 
 interface QuickChatModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export function QuickChatModal({
   context,
   onClose,
 }: QuickChatModalProps) {
+  const { productMap, contactContent } = useSiteData();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customQuestion, setCustomQuestion] = useState('');
@@ -52,7 +54,7 @@ export function QuickChatModal({
   const trimmedCustom = customQuestion.trim();
   const hasCustom = showCustomInput && trimmedCustom.length > 0;
   const totalSelected = selectedIds.length + (hasCustom ? 1 : 0);
-  const contextLabel = getQuickChatContextLabel(context);
+  const contextLabel = getQuickChatContextLabel(context, productMap);
 
   const whatsappHref = useMemo(
     () =>
@@ -60,10 +62,24 @@ export function QuickChatModal({
         ? buildQuickChatWhatsAppUrl(
             context,
             selectedIds,
-            hasCustom ? trimmedCustom : ''
+            hasCustom ? trimmedCustom : '',
+            {
+              productMap,
+              studioName: contactContent.name,
+              phoneRaw: contactContent.phoneRaw,
+            }
           )
         : '',
-    [context, selectedIds, hasCustom, trimmedCustom, totalSelected]
+    [
+      context,
+      selectedIds,
+      hasCustom,
+      trimmedCustom,
+      totalSelected,
+      productMap,
+      contactContent.name,
+      contactContent.phoneRaw,
+    ]
   );
 
   if (!isOpen) return null;

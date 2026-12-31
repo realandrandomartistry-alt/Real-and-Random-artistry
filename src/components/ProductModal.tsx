@@ -12,6 +12,7 @@ import {
   buildWhatsAppUrl,
   formatINR,
 } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 import { StudioImage } from './StudioImage';
 
 interface ProductModalProps {
@@ -29,6 +30,7 @@ export function ProductModal({
   onOpenQuickChat,
   isTopOverlay = true,
 }: ProductModalProps) {
+  const { contactContent } = useSiteData();
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
@@ -55,7 +57,8 @@ export function ProductModal({
   if (!product) return null;
 
   const enquiryUrl = buildWhatsAppUrl(
-    `Hi Real and Random, I would like to enquire about ${qty}x ${product.name} (${product.size}, ${formatINR(product.price * qty)}).`
+    `Hi ${contactContent.name}, I would like to enquire about ${qty}x ${product.name} (${product.size}, ${formatINR(product.price * qty)}).`,
+    contactContent.phoneRaw
   );
 
   return (
@@ -181,14 +184,17 @@ export function ProductModal({
 
             <button
               type="button"
+              disabled={product.available === false}
               onClick={() => {
                 onAddToCart(product.id, qty);
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors min-h-[42px] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors min-h-[42px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ShoppingCart className="w-4 h-4" aria-hidden="true" />
               <span>
-                Add to Cart · {formatINR(product.price * qty)}
+                {product.available === false
+                  ? 'Currently Unavailable'
+                  : `Add to Cart · ${formatINR(product.price * qty)}`}
               </span>
             </button>
 

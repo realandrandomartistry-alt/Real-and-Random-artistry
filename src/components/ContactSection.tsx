@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { Check, Copy, MessageCircle } from 'lucide-react';
-import { STUDIO_INFO, buildWhatsAppUrl } from '../data/catalog';
+import { buildWhatsAppUrl } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 
 export function ContactSection() {
+  const { contactContent } = useSiteData();
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const enquiryUrl = buildWhatsAppUrl(
-    'Hi Real and Random, I have an enquiry about your handmade products.'
+    `Hi ${contactContent.name}, I have an enquiry about your handmade products.`,
+    contactContent.phoneRaw
   );
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(STUDIO_INFO.email);
+      await navigator.clipboard.writeText(contactContent.email);
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -24,15 +27,13 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
           <p className="font-label text-label-sm text-light-tertiary">
-            Contact &amp; Orders
+            {contactContent.contactKicker}
           </p>
           <h2 className="font-headline text-headline-lg text-light-on-surface text-balance">
-            Commission a piece or order directly.
+            {contactContent.contactHeading}
           </h2>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-            Have a special occasion in mind? Reach out on WhatsApp for custom
-            greeting cards, bulk bookmarks, or original paintings. We are open
-            24 hours for online enquiries.
+            {contactContent.contactDescription}
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <a
@@ -42,7 +43,7 @@ export function ContactSection() {
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap min-h-[44px]"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Chat on WhatsApp ({STUDIO_INFO.phoneShort})</span>
+              <span>Chat on WhatsApp ({contactContent.phoneShort})</span>
             </a>
           </div>
         </div>
@@ -53,10 +54,10 @@ export function ContactSection() {
               Studio Address
             </span>
             <p className="font-body text-body-md text-light-on-surface">
-              {STUDIO_INFO.address}
+              {contactContent.address}
             </p>
             <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-              Service Area: {STUDIO_INFO.serviceArea}
+              Service Area: {contactContent.serviceArea}
             </p>
           </div>
 
@@ -65,13 +66,13 @@ export function ContactSection() {
               Phone &amp; WhatsApp
             </span>
             <a
-              href={`tel:${STUDIO_INFO.phoneRaw}`}
+              href={`tel:${contactContent.phoneRaw}`}
               className="font-mono text-mono-md text-light-on-surface tabular-nums hover:text-light-primary transition-colors w-fit"
             >
-              {STUDIO_INFO.phoneDisplay}
+              {contactContent.phoneDisplay}
             </a>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              {STUDIO_INFO.hours}
+              {contactContent.hours}
             </p>
           </div>
 
@@ -81,10 +82,10 @@ export function ContactSection() {
             </span>
             <div className="flex items-start gap-2">
               <a
-                href={`mailto:${STUDIO_INFO.email}`}
+                href={`mailto:${contactContent.email}`}
                 className="font-body text-body-md text-light-on-surface break-all hover:text-light-primary transition-colors"
               >
-                {STUDIO_INFO.email}
+                {contactContent.email}
               </a>
               <button
                 type="button"
@@ -112,12 +113,12 @@ export function ContactSection() {
               Instagram
             </span>
             <a
-              href={STUDIO_INFO.instagramUrl}
+              href={contactContent.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-body text-body-md text-light-on-surface hover:text-light-primary transition-colors w-fit"
             >
-              {STUDIO_INFO.instagramHandle}
+              {contactContent.instagramHandle}
             </a>
           </div>
         </div>

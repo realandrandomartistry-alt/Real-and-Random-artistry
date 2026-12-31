@@ -2,9 +2,9 @@ import { Check } from 'lucide-react';
 import {
   FILTER_TABS,
   FilterCategory,
-  PRODUCTS,
   formatINR,
 } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 import { StudioImage } from './StudioImage';
 
 interface ProductsSectionProps {
@@ -22,10 +22,11 @@ export function ProductsSection({
   onSelectProduct,
   justAddedId,
 }: ProductsSectionProps) {
+  const { products, homeContent } = useSiteData();
   const filteredProducts =
     activeFilter === 'all'
-      ? PRODUCTS
-      : PRODUCTS.filter((product) => product.category === activeFilter);
+      ? products
+      : products.filter((product) => product.category === activeFilter);
 
   return (
     <section
@@ -37,10 +38,10 @@ export function ProductsSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <p className="font-label text-label-sm text-light-tertiary">
-              Handmade Catalog
+              {homeContent.productsKicker}
             </p>
             <h2 className="font-headline text-headline-lg text-light-on-surface">
-              Original Works for Sale
+              {homeContent.productsHeading}
             </h2>
           </div>
 
@@ -53,8 +54,8 @@ export function ProductsSection({
               const isSelected = activeFilter === tab.id;
               const count =
                 tab.id === 'all'
-                  ? PRODUCTS.length
-                  : PRODUCTS.filter((p) => p.category === tab.id).length;
+                  ? products.length
+                  : products.filter((p) => p.category === tab.id).length;
 
               return (
                 <button
@@ -144,14 +145,19 @@ export function ProductsSection({
                   <div className="pt-3 border-t border-light-outline-variant flex items-center gap-2">
                     <button
                       type="button"
+                      disabled={product.available === false}
                       onClick={() => onAddToCart(product.id)}
-                      className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded font-label text-label-lg transition-colors whitespace-nowrap min-h-[40px] cursor-pointer ${
-                        isJustAdded
-                          ? 'bg-whatsapp text-on-whatsapp'
-                          : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                      className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded font-label text-label-lg transition-colors whitespace-nowrap min-h-[40px] ${
+                        product.available === false
+                          ? 'bg-light-surface-container text-light-outline cursor-not-allowed'
+                          : isJustAdded
+                            ? 'bg-whatsapp text-on-whatsapp cursor-pointer'
+                            : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer'
                       }`}
                     >
-                      {isJustAdded ? (
+                      {product.available === false ? (
+                        <span>Unavailable</span>
+                      ) : isJustAdded ? (
                         <>
                           <Check className="w-4 h-4" aria-hidden="true" />
                           <span>Added</span>

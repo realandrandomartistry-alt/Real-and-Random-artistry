@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingBag, X } from 'lucide-react';
-import { GALLERY_ITEMS, PRODUCT_MAP, formatINR } from '../data/catalog';
+import { formatINR } from '../data/catalog';
+import { useSiteData } from '../contexts/SiteDataContext';
 import { StudioImage } from './StudioImage';
 
 interface GalleryLightboxProps {
@@ -14,16 +15,18 @@ export function GalleryLightbox({
   onChangeIndex,
   onAddToCart,
 }: GalleryLightboxProps) {
+  const { galleryItems, productMap } = useSiteData();
+
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || galleryItems.length === 0) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onChangeIndex(null);
       } else if (event.key === 'ArrowRight') {
-        onChangeIndex((activeIndex + 1) % GALLERY_ITEMS.length);
+        onChangeIndex((activeIndex + 1) % galleryItems.length);
       } else if (event.key === 'ArrowLeft') {
         onChangeIndex(
-          (activeIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+          (activeIndex - 1 + galleryItems.length) % galleryItems.length
         );
       }
     };
@@ -34,21 +37,22 @@ export function GalleryLightbox({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeIndex, onChangeIndex]);
+  }, [activeIndex, galleryItems.length, onChangeIndex]);
 
-  if (activeIndex === null) return null;
+  if (activeIndex === null || galleryItems.length === 0) return null;
 
-  const item = GALLERY_ITEMS[activeIndex];
-  const product = PRODUCT_MAP[item.productId];
+  const safeIndex = activeIndex % galleryItems.length;
+  const item = galleryItems[safeIndex];
+  const product = productMap[item.productId];
 
   const handlePrev = () => {
     onChangeIndex(
-      (activeIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+      (safeIndex - 1 + galleryItems.length) % galleryItems.length
     );
   };
 
   const handleNext = () => {
-    onChangeIndex((activeIndex + 1) % GALLERY_ITEMS.length);
+    onChangeIndex((safeIndex + 1) % galleryItems.length);
   };
 
   return (
@@ -72,7 +76,7 @@ export function GalleryLightbox({
               {item.title}
             </h3>
             <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-              {activeIndex + 1} / {GALLERY_ITEMS.length}
+              {safeIndex + 1} / {galleryItems.length}
             </span>
           </div>
 

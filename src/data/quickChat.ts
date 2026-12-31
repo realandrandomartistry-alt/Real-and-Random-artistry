@@ -59,14 +59,17 @@ export type QuickChatContext =
   | { kind: 'product'; product: Product }
   | { kind: 'general' };
 
-export function getQuickChatContextLabel(context: QuickChatContext): string | null {
+export function getQuickChatContextLabel(
+  context: QuickChatContext,
+  productMap: Record<string, Product> = PRODUCT_MAP
+): string | null {
   if (context.kind === 'product') {
     return `${context.product.name} (${context.product.size})`;
   }
   if (context.kind === 'cart') {
     const resolved = context.items
       .map((item) => {
-        const product = PRODUCT_MAP[item.productId];
+        const product = productMap[item.productId];
         return product ? `${product.name} (×${item.qty})` : null;
       })
       .filter((label): label is string => label !== null);
@@ -79,8 +82,11 @@ export function getQuickChatContextLabel(context: QuickChatContext): string | nu
 export function buildQuickChatMessage(
   context: QuickChatContext,
   selectedQuestionIds: string[],
-  customQuestion: string
+  customQuestion: string,
+  options?: { productMap?: Record<string, Product>; studioName?: string }
 ): string {
+  const productMap = options?.productMap ?? PRODUCT_MAP;
+  const studioName = options?.studioName ?? 'Real and Random';
   const questionMap = new Map(
     ALL_QUICK_CHAT_QUESTIONS.map((q) => [q.id, q.text])
   );
@@ -94,7 +100,7 @@ export function buildQuickChatMessage(
   }
 
   const lines: string[] = [
-    'Hello! I am interested in products from Real and Random.',
+    `Hello! I am interested in products from ${studioName}.`,
   ];
 
   if (context.kind === 'product') {
@@ -105,7 +111,7 @@ export function buildQuickChatMessage(
   } else if (context.kind === 'cart') {
     const cartSummary = context.items
       .map((item) => {
-        const product = PRODUCT_MAP[item.productId];
+        const product = productMap[item.productId];
         return product ? `- ${product.name} (Qty: ${item.qty})` : null;
       })
       .filter((line): line is string => line !== null);
@@ -127,9 +133,15 @@ export function buildQuickChatMessage(
 export function buildQuickChatWhatsAppUrl(
   context: QuickChatContext,
   selectedQuestionIds: string[],
-  customQuestion: string
+  customQuestion: string,
+  options?: {
+    productMap?: Record<string, Product>;
+    studioName?: string;
+    phoneRaw?: string;
+  }
 ): string {
   return buildWhatsAppUrl(
-    buildQuickChatMessage(context, selectedQuestionIds, customQuestion)
+    buildQuickChatMessage(context, selectedQuestionIds, customQuestion, options),
+    options?.phoneRaw
   );
 }

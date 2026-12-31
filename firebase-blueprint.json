@@ -1,0 +1,495 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A handmade product listed in the Real and Random public storefront catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["cards", "bookmarks", "sets"]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "price": {
+          "type": "number"
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "medium": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "paper": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "editionNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(/|https://)"
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "categoryLabel",
+        "price",
+        "size",
+        "shortDescription",
+        "description",
+        "medium",
+        "paper",
+        "editionNote",
+        "image",
+        "alt",
+        "available",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "A studio photograph displayed in the public Gallery carousel and lightbox.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(/|https://)"
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "tintColor": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentGlow": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "title",
+        "caption",
+        "image",
+        "alt",
+        "tintColor",
+        "accentGlow",
+        "visible",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "A creative service offered by Real and Random studio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "icon": {
+          "type": "string",
+          "enum": ["mail", "bookmark", "palette", "gift", "sparkles"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "icon",
+        "title",
+        "description",
+        "image",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomeContent": {
+      "title": "HomeContent",
+      "description": "Homepage banner, hero copy, featured product, and section headings.",
+      "type": "object",
+      "properties": {
+        "bannerUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(/|https://)"
+        },
+        "bannerAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "locationShort": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroHeading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "heroDescription": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "featuredProductId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "productsKicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "productsHeading": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "galleryKicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "galleryHeading": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bannerUrl",
+        "bannerAlt",
+        "locationShort",
+        "heroHeading",
+        "heroDescription",
+        "featuredProductId",
+        "productsKicker",
+        "productsHeading",
+        "galleryKicker",
+        "galleryHeading",
+        "updatedAt"
+      ]
+    },
+    "AboutContent": {
+      "title": "AboutContent",
+      "description": "About Us heading, description, and optional studio image.",
+      "type": "object",
+      "properties": {
+        "kicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["kicker", "heading", "description", "image", "imageAlt", "updatedAt"]
+    },
+    "ContactContent": {
+      "title": "ContactContent",
+      "description": "Business contact details, hours, social links, and contact section copy.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "locationShort": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "serviceArea": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "phoneDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "phoneRaw": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{7,18}$"
+        },
+        "phoneShort": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^https://"
+        },
+        "contactKicker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "contactHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "contactDescription": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "tagline",
+        "locationShort",
+        "address",
+        "serviceArea",
+        "phoneDisplay",
+        "phoneRaw",
+        "phoneShort",
+        "hours",
+        "email",
+        "instagramHandle",
+        "instagramUrl",
+        "contactKicker",
+        "contactHeading",
+        "contactDescription",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of Super Admin content changes.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["create", "update", "delete", "seed"]
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["product", "gallery", "service", "home", "about", "contact", "catalog"]
+        },
+        "entityId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorUid", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog; writes restricted strictly to verified Super Admin."
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Gallery photographs; public queries only see visible items; writes restricted strictly to verified Super Admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Studio services shown in the Services section; writes restricted strictly to verified Super Admin."
+    },
+    "/siteContent/home": {
+      "schema": { "$ref": "#/entities/HomeContent" },
+      "description": "Homepage banner, hero text, featured product, and section headings."
+    },
+    "/siteContent/about": {
+      "schema": { "$ref": "#/entities/AboutContent" },
+      "description": "About Us heading, story text, and optional studio image."
+    },
+    "/siteContent/contact": {
+      "schema": { "$ref": "#/entities/ContactContent" },
+      "description": "Business contact details, hours, social links, and contact section copy."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable change history visible and writable strictly by verified Super Admin."
+    }
+  }
+}
