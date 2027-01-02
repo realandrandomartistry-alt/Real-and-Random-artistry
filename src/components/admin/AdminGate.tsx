@@ -1,5 +1,12 @@
 import { FormEvent, useState } from 'react';
-import { ArrowLeft, Loader2, Lock, ShieldAlert } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  Loader2,
+  Lock,
+  ShieldAlert,
+} from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useSiteData } from '../../contexts/SiteDataContext';
 
@@ -8,8 +15,17 @@ interface AdminGateProps {
 }
 
 export function AdminGate({ onBackToSite }: AdminGateProps) {
-  const { authError, authHint, submitting, loginWithEmail, loginWithGoogle, clearAuthError } =
-    useAuth();
+  const {
+    authError,
+    authHint,
+    authActionUrl,
+    authActionLabel,
+    verificationSent,
+    submitting,
+    loginWithEmail,
+    loginWithGoogle,
+    clearAuthError,
+  } = useAuth();
   const { contactContent } = useSiteData();
 
   const [email, setEmail] = useState('');
@@ -49,7 +65,7 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
                 Studio Admin
               </h1>
               <p className="font-body text-body-md text-light-on-surface-variant mt-1">
-                Sign in with the authorized Super Admin account to manage {contactContent.name}.
+                Sign in with your authorized email and password.
               </p>
             </div>
           </div>
@@ -57,13 +73,38 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
           {authError && (
             <div
               role="alert"
-              className="rounded border border-light-error/30 bg-light-error-container px-4 py-3 text-light-on-error-container flex items-start gap-2.5"
+              className={`rounded border px-4 py-3 flex items-start gap-2.5 ${
+                verificationSent
+                  ? 'border-whatsapp/40 bg-whatsapp/5 text-light-on-surface'
+                  : 'border-light-error/30 bg-light-error-container text-light-on-error-container'
+              }`}
             >
-              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-light-error" aria-hidden="true" />
-              <div className="flex flex-col gap-1">
+              {verificationSent ? (
+                <CheckCircle2
+                  className="w-4 h-4 shrink-0 mt-0.5 text-whatsapp"
+                  aria-hidden="true"
+                />
+              ) : (
+                <ShieldAlert
+                  className="w-4 h-4 shrink-0 mt-0.5 text-light-error"
+                  aria-hidden="true"
+                />
+              )}
+              <div className="flex flex-col gap-1.5 min-w-0">
                 <p className="font-label text-label-lg">{authError}</p>
                 {authHint && (
                   <p className="font-body text-label-sm opacity-90">{authHint}</p>
+                )}
+                {authActionUrl && authActionLabel && (
+                  <a
+                    href={authActionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-label text-label-sm underline underline-offset-2 w-fit mt-0.5"
+                  >
+                    <span>{authActionLabel}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
                 )}
               </div>
             </div>
@@ -71,7 +112,10 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="admin-email" className="font-label text-label-sm text-light-on-surface">
+              <label
+                htmlFor="admin-email"
+                className="font-label text-label-sm text-light-on-surface"
+              >
                 Gmail Address
               </label>
               <input
@@ -90,7 +134,10 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="admin-password" className="font-label text-label-sm text-light-on-surface">
+              <label
+                htmlFor="admin-password"
+                className="font-label text-label-sm text-light-on-surface"
+              >
                 Password
               </label>
               <input
@@ -154,10 +201,6 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
             </svg>
             <span>Continue with Google</span>
           </button>
-
-          <p className="font-body text-label-sm text-light-on-surface-variant text-center">
-            Public registration is disabled. Only the verified studio owner account may access this console.
-          </p>
         </div>
       </main>
 
