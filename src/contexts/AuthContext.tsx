@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 import {
@@ -21,6 +22,8 @@ export const ACCESS_DENIED_MESSAGE =
 
 const FIREBASE_PROVIDERS_URL =
   'https://console.firebase.google.com/project/supple-glyph-h3zd3/authentication/providers';
+const FIREBASE_SETTINGS_URL =
+  'https://console.firebase.google.com/project/supple-glyph-h3zd3/authentication/settings';
 
 interface AuthContextValue {
   user: User | null;
@@ -40,10 +43,16 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function normalizeEmail(email: string | null | undefined): string {
+  return (email ?? '').trim().toLowerCase();
+}
+
 function isSuperAdminUser(user: User | null): boolean {
   if (!user) return false;
-  const email = (user.email ?? '').trim().toLowerCase();
-  return email === AUTHORIZED_ADMIN_EMAIL && user.emailVerified === true;
+  return (
+    normalizeEmail(user.email) === AUTHORIZED_ADMIN_EMAIL &&
+    user.emailVerified === true
+  );
 }
 
 function mapAuthError(error: unknown): {
@@ -59,13 +68,34 @@ function mapAuthError(error: unknown): {
     case 'auth/user-not-found':
       return {
         message: 'Incorrect email or password.',
-        hint: 'Please enter the authorized admin Gmail and password.',
+        hint: 'Only the single authorized Studio Admin account can sign in.',
         actionUrl: null,
         actionLabel: null,
       };
     case 'auth/invalid-email':
       return {
         message: 'Please enter a valid email address.',
+        hint: null,
+        actionUrl: null,
+        actionLabel: null,
+      };
+    case 'auth/missing-password':
+      return {
+        message: 'Please enter your password.',
+        hint: null,
+        actionUrl: null,
+        actionLabel: null,
+      };
+    case 'auth/user-disabled':
+      return {
+        message: 'This admin account is currently disabled in Firebase Authentication.',
+        hint: null,
+        actionUrl: null,
+        actionLabel: null,
+      };
+    case 'auth/network-request-failed':
+      return {
+        message: 'Network error. Please check your internet connection and try again.',
         hint: null,
         actionUrl: null,
         actionLabel: null,
@@ -89,8 +119,7 @@ function mapAuthError(error: unknown): {
       return {
         message: 'This domain is not yet authorized for Google sign-in.',
         hint: `Add "${window.location.hostname}" under Firebase Authentication → Settings → Authorized domains.`,
-        actionUrl:
-          'https://console.firebase.google.com/project/supple-glyph-h3zd3/authentication/settings',
+        actionUrl: FIREBASE_SETTINGS_URL,
         actionLabel: 'Open Authorized Domains',
       };
     case 'auth/popup-closed-by-user':
@@ -128,6 +157,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [verificationSent, setVerificationSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  // Prevents onAuthStateChanged from racing ahead and signing out before
+  // loginWithEmail/loginWithGoogle finishes sending verification or setting messages.
+  const authActionInFlightRef = useRef(false);
+
   const clearAuthError = useCallback(() => {
     setAuthError(null);
     setAuthHint(null);
@@ -138,9 +171,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+      if (authActionInFlightRef.current) {
+        return;
+      }
+
       if (nextUser && !isSuperAdminUser(nextUser)) {
         const isUnverifiedAdmin =
-          nextUser.email?.trim().toLowerCase() === AUTHORIZED_ADMIN_EMAIL &&
+          normalizeEmail(nextUser.email) === AUTHORIZED_ADMIN_EMAIL &&
           !nextUser.emailVerified;
 
         setAuthError(
@@ -150,11 +187,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         );
         setAuthHint(
           isUnverifiedAdmin
-            ? `A verification link is required for ${AUTHORIZED_ADMIN_EMAIL}.`
+            ? `Open the verification link in ${AUTHORIZED_ADMIN_EMAIL}, or sign in with Google below.`
             : null
         );
         setAuthActionUrl(null);
         setAuthActionLabel(null);
+        setVerificationSent(false);
         setUser(null);
         setAuthReady(true);
         try {
@@ -171,65 +209,92 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return unsubscribe;
   }, []);
 
-  const loginWithEmail = useCallback(async (email: string, password: string) => {
-    setSubmitting(true);
-    clearAuthError();
-    try {
-      const credential = await signInWithEmailAndPassword(
-        auth,
-        email.trim(),
-        password
-      );
-      if (!isSuperAdminUser(credential.user)) {
-        const isUnverifiedAdmin =
-          credential.user.email?.trim().toLowerCase() === AUTHORIZED_ADMIN_EMAIL &&
-          !credential.user.emailVerified;
+  const loginWithEmail = useCallback(
+    async (email: string, password: string) => {
+      clearAuthError();
+      const normalized = normalizeEmail(email);
 
-        if (isUnverifiedAdmin) {
-          try {
-            await sendEmailVerification(credential.user);
-            setVerificationSent(true);
-            setAuthError('Verification email sent.');
-            setAuthHint(
-              `Open the verification link sent to ${AUTHORIZED_ADMIN_EMAIL}, then sign in again.`
-            );
-          } catch {
-            setAuthError('Please verify your admin email first.');
-            setAuthHint(
-              `Check ${AUTHORIZED_ADMIN_EMAIL} for a verification email or sign in with Google below.`
-            );
-          }
-        } else {
-          setAuthError(ACCESS_DENIED_MESSAGE);
-        }
-        await signOut(auth);
+      if (!normalized || !password) {
+        setAuthError('Please enter both your email and password.');
         return false;
       }
-      setUser(credential.user);
-      return true;
-    } catch (error) {
-      const mapped = mapAuthError(error);
-      setAuthError(mapped.message);
-      setAuthHint(mapped.hint);
-      setAuthActionUrl(mapped.actionUrl);
-      setAuthActionLabel(mapped.actionLabel);
-      return false;
-    } finally {
-      setSubmitting(false);
-    }
-  }, [clearAuthError]);
+
+      // Immediately reject any email other than the single authorized Super Admin
+      // without exposing whether other Firebase accounts exist.
+      if (normalized !== AUTHORIZED_ADMIN_EMAIL) {
+        setAuthError('Incorrect email or password.');
+        setAuthHint('Only the single authorized Studio Admin account can sign in.');
+        return false;
+      }
+
+      setSubmitting(true);
+      authActionInFlightRef.current = true;
+      try {
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          normalized,
+          password
+        );
+
+        if (!isSuperAdminUser(credential.user)) {
+          const isUnverifiedAdmin =
+            normalizeEmail(credential.user.email) === AUTHORIZED_ADMIN_EMAIL &&
+            !credential.user.emailVerified;
+
+          if (isUnverifiedAdmin) {
+            try {
+              await sendEmailVerification(credential.user);
+              setVerificationSent(true);
+              setAuthError('Verification email sent.');
+              setAuthHint(
+                `Open the verification link sent to ${AUTHORIZED_ADMIN_EMAIL}, then sign in again.`
+              );
+            } catch {
+              setAuthError('Please verify your admin email first.');
+              setAuthHint(
+                `Check ${AUTHORIZED_ADMIN_EMAIL} for a verification email, or tap Continue with Google below.`
+              );
+            }
+          } else {
+            setAuthError(ACCESS_DENIED_MESSAGE);
+          }
+          await signOut(auth);
+          setUser(null);
+          return false;
+        }
+
+        setUser(credential.user);
+        setAuthReady(true);
+        return true;
+      } catch (error) {
+        const mapped = mapAuthError(error);
+        setAuthError(mapped.message);
+        setAuthHint(mapped.hint);
+        setAuthActionUrl(mapped.actionUrl);
+        setAuthActionLabel(mapped.actionLabel);
+        return false;
+      } finally {
+        authActionInFlightRef.current = false;
+        setSubmitting(false);
+      }
+    },
+    [clearAuthError]
+  );
 
   const loginWithGoogle = useCallback(async () => {
-    setSubmitting(true);
     clearAuthError();
+    setSubmitting(true);
+    authActionInFlightRef.current = true;
     try {
       const credential = await signInWithPopup(auth, googleProvider);
       if (!isSuperAdminUser(credential.user)) {
         await signOut(auth);
+        setUser(null);
         setAuthError(ACCESS_DENIED_MESSAGE);
         return false;
       }
       setUser(credential.user);
+      setAuthReady(true);
       return true;
     } catch (error) {
       const mapped = mapAuthError(error);
@@ -239,14 +304,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAuthActionLabel(mapped.actionLabel);
       return false;
     } finally {
+      authActionInFlightRef.current = false;
       setSubmitting(false);
     }
   }, [clearAuthError]);
 
   const logout = useCallback(async () => {
     clearAuthError();
-    await signOut(auth);
-    setUser(null);
+    authActionInFlightRef.current = true;
+    try {
+      await signOut(auth);
+    } finally {
+      setUser(null);
+      authActionInFlightRef.current = false;
+    }
   }, [clearAuthError]);
 
   return (

@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   ExternalLink,
+  Eye,
+  EyeOff,
   Loader2,
   Lock,
   ShieldAlert,
@@ -30,10 +32,10 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password) return;
     await loginWithEmail(email, password);
   };
 
@@ -121,7 +123,11 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
               <input
                 id="admin-email"
                 type="email"
+                inputMode="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 required
                 value={email}
                 onChange={(e) => {
@@ -140,24 +146,41 @@ export function AdminGate({ onBackToSite }: AdminGateProps) {
               >
                 Password
               </label>
-              <input
-                id="admin-password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => {
-                  clearAuthError();
-                  setPassword(e.target.value);
-                }}
-                placeholder="Enter password"
-                className="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary outline-none min-h-[44px]"
-              />
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  value={password}
+                  onChange={(e) => {
+                    clearAuthError();
+                    setPassword(e.target.value);
+                  }}
+                  placeholder="Enter password"
+                  className="w-full pl-3.5 pr-11 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary outline-none min-h-[44px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-light-on-surface-variant hover:text-light-primary cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
 
             <button
               type="submit"
-              disabled={submitting || !email.trim() || !password}
+              disabled={submitting}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors min-h-[44px] cursor-pointer disabled:opacity-60"
             >
               {submitting ? (

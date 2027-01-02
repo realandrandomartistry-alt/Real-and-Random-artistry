@@ -349,9 +349,32 @@ function AppShell() {
       applyNavStateToUI(fallback);
     };
 
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash === 'admin' && !navRef.current.adminOpen) {
+        const next: NavState = {
+          ...navRef.current,
+          adminOpen: true,
+          cartOpen: false,
+          productId: null,
+          galleryIndex: null,
+          quickChatOpen: false,
+        };
+        navRef.current = next;
+        try {
+          window.history.replaceState(next, '', buildUrlForState(next));
+        } catch {
+          // Ignore if sandboxed
+        }
+        applyNavStateToUI(next);
+      }
+    };
+
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
     return () => {
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
       clearPendingBackTimer();
       if (addedTimerRef.current !== null) {
         window.clearTimeout(addedTimerRef.current);

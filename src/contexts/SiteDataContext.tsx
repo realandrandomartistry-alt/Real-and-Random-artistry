@@ -40,6 +40,7 @@ import {
   ServiceItem,
 } from '../data/catalog';
 import {
+  AUTHORIZED_ADMIN_EMAIL,
   OperationType,
   auth,
   db,
@@ -106,7 +107,9 @@ function sortByOrder<T extends { sortOrder?: number }>(items: T[]): T[] {
 }
 
 function assertAdminSession() {
-  if (!auth.currentUser) {
+  const current = auth.currentUser;
+  const email = (current?.email ?? '').trim().toLowerCase();
+  if (!current || email !== AUTHORIZED_ADMIN_EMAIL || current.emailVerified !== true) {
     throw new Error('Access Denied. You are not authorized to access this panel.');
   }
 }
