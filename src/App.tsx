@@ -632,6 +632,11 @@ function AppShell() {
           onNavigateSection={handleNavigateSection}
         />
 
+        <GallerySection
+          onSelectGalleryIndex={handleGalleryIndexChange}
+          onAddToCart={(id) => handleAddToCart(id, 1)}
+        />
+
         <ProductsSection
           activeFilter={activeFilter}
           onFilterChange={handleFilterChange}
@@ -641,11 +646,6 @@ function AppShell() {
         />
 
         <AboutServicesSection />
-
-        <GallerySection
-          onSelectGalleryIndex={handleGalleryIndexChange}
-          onAddToCart={(id) => handleAddToCart(id, 1)}
-        />
 
         <ContactSection />
       </main>
